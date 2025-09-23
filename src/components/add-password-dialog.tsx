@@ -119,29 +119,27 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Başlangıç Tarihi</Label>
-                  <Controller
-                      name="startDate"
-                      control={control}
-                      render={({ field }) => (
-                          <DatePicker date={field.value} setDate={field.onChange} className="w-full"/>
-                      )}
-                  />
-                  {errors.startDate && <p className="text-sm text-destructive">{errors.startDate.message}</p>}
-                </div>
-                 <div className="space-y-2">
-                  <Label>Son Kullanma Tarihi (İsteğe Bağlı)</Label>
-                  <Controller
-                      name="expiryDate"
-                      control={control}
-                      render={({ field }) => (
-                          <DatePicker date={field.value} setDate={field.onChange} className="w-full"/>
-                      )}
-                  />
-                  {errors.expiryDate && <p className="text-sm text-destructive">{errors.expiryDate.message}</p>}
-                </div>
+              <div className="space-y-2">
+                <Label>Başlangıç Tarihi</Label>
+                <Controller
+                    name="startDate"
+                    control={control}
+                    render={({ field }) => (
+                        <DatePicker date={field.value} setDate={field.onChange} className="w-full"/>
+                    )}
+                />
+                {errors.startDate && <p className="text-sm text-destructive">{errors.startDate.message}</p>}
+              </div>
+              <div className="space-y-2">
+                <Label>Son Kullanma Tarihi (İsteğe Bağlı)</Label>
+                <Controller
+                    name="expiryDate"
+                    control={control}
+                    render={({ field }) => (
+                        <DatePicker date={field.value} setDate={field.onChange} className="w-full"/>
+                    )}
+                />
+                {errors.expiryDate && <p className="text-sm text-destructive">{errors.expiryDate.message}</p>}
               </div>
 
                <Button type="button" variant="default" className="w-full" onClick={() => setIsGeneratorOpen(true)}>
