@@ -62,15 +62,15 @@ export function PasswordVault() {
           {apps.map((app) => (
             <Link href={`/uygulamalar/${app.id}`} key={app.id}>
               <Card className="hover:shadow-lg hover:border-primary transition-all duration-200 h-full flex flex-col">
-                <CardHeader className="flex-grow flex flex-col">
-                    <div className="flex items-center justify-between">
+                <CardHeader className="flex-grow">
+                    <div className="flex items-start justify-between">
                         <CardTitle className="text-lg font-medium">
                             {app.name}
                         </CardTitle>
                         <Icon name={app.icon} className="h-6 w-6 text-muted-foreground" />
                     </div>
                 </CardHeader>
-                <CardContent className="pt-4">
+                <CardContent>
                   <CardDescription>
                     {app.passwords.length > 0
                       ? `${app.passwords.length} şifre kayıtlı`
