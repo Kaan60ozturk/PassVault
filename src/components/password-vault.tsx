@@ -35,7 +35,7 @@ export function PasswordVault() {
     <div className="container mx-auto">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-3xl font-bold tracking-tight">{t('uygulamalarim')}</h2>
-        <AddAppDialog onAddApp={addApp} />
+        {hasApps && <AddAppDialog onAddApp={addApp} />}
       </div>
 
       {!isLoaded && (
@@ -63,7 +63,7 @@ export function PasswordVault() {
         </div>
       )}
       
-      {isLoaded && hasApps && filteredApps.length === 0 && (
+      {isLoaded && hasApps && filteredApps.length === 0 && searchTerm && (
          <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm mt-10">
             <div className="flex flex-col items-center gap-2 text-center py-20">
               <SearchX className="h-16 w-16 text-muted-foreground" />
