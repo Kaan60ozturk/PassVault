@@ -63,7 +63,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
           </span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-lg">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle>Yeni Uygulama Ekle</DialogTitle>
@@ -71,9 +71,9 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
               Şifrelerini kaydetmek istediğiniz uygulamanın adını ve kategorisini girin.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="name" className="text-right">Uygulama Adı</Label>
+          <div className="grid gap-6 py-4">
+            <div className="grid grid-cols-5 items-center gap-4">
+              <Label htmlFor="name" className="text-right whitespace-nowrap col-span-2">Uygulama Adı</Label>
               <Input
                 id="name"
                 value={appName}
@@ -83,8 +83,8 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
                 className="col-span-3"
               />
             </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="category" className="text-right">Kategori</Label>
+            <div className="grid grid-cols-5 items-center gap-4">
+              <Label htmlFor="category" className="text-right whitespace-nowrap col-span-2">Kategori</Label>
               <Select onValueChange={setAppCategory} value={appCategory} >
                 <SelectTrigger id="category" className="col-span-3">
                   <SelectValue placeholder="Bir kategori seçin" />
