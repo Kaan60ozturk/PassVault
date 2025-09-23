@@ -34,6 +34,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
   const [open, setOpen] = useState(false);
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [isPasswordInput, setIsPasswordInput] = useState(false);
 
 
   const {
@@ -57,11 +58,13 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
     onAddPassword(data.password, data.startDate);
     reset();
     setShowPassword(false);
+    setIsPasswordInput(false);
     setOpen(false);
   };
 
   const handleUseGeneratedPassword = (generatedPassword: string) => {
     setValue("password", generatedPassword);
+    setIsPasswordInput(true);
     setIsGeneratorOpen(false);
   };
 
@@ -91,9 +94,10 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                     render={({ field }) => (
                       <Input 
                         id="password" 
-                        type={showPassword ? "text" : "password"}
+                        type={isPasswordInput && !showPassword ? "password" : "text"}
                         autoComplete="new-password"
                         className="pr-10" 
+                        onFocus={() => setIsPasswordInput(true)}
                         {...field} 
                       />
                     )}
@@ -110,7 +114,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                   </Button>
                 </div>
                 {errors.password && <p className="text-sm text-destructive">{errors.password.message}</p>}
-                <div className="min-h-[2rem]">
+                <div className="min-h-[2.5rem]">
                   <PasswordStrengthIndicator password={passwordValue} />
                 </div>
               </div>
