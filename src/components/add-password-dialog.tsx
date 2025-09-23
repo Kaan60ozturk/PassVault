@@ -34,7 +34,6 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
   const [open, setOpen] = useState(false);
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
 
 
   const {
@@ -86,16 +85,19 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
               <div className="space-y-2">
                 <Label htmlFor="password">Şifre</Label>
                 <div className="relative">
+                   {/* Dummy fields to trick password managers */}
+                  <input type="text" name="username" className="hidden" />
+                  <input type="password" name="password" className="hidden" />
                   <Controller
                     name="password"
                     control={control}
                     render={({ field }) => (
-                      <Input 
-                        id="password" 
+                      <Input
+                        id="password"
                         type={showPassword ? "text" : "password"}
                         autoComplete="new-password"
-                        className="pr-10" 
-                        {...field} 
+                        className="pr-10"
+                        {...field}
                       />
                     )}
                   />
@@ -130,7 +132,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
 
                <Button type="button" variant="default" className="w-full" onClick={() => setIsGeneratorOpen(true)}>
                   <Sparkles className="mr-2 h-4 w-4" />
-                  Güvenli Şifre Oluştur
+                  Benim İçin Güvenli Şifre Oluştur
                </Button>
             </div>
             <DialogFooter>
