@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FolderKey } from "lucide-react";
+import * as icons from "lucide-react";
 import { useAppStore } from "@/hooks/use-app-store";
 import { AddAppDialog } from "@/components/add-app-dialog";
 import {
@@ -12,9 +12,18 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { AppWindow, FolderKey } from "lucide-react";
 
 export function PasswordVault() {
   const { isLoaded, apps, addApp } = useAppStore();
+
+  const Icon = ({ name, ...props }: { name: string } & icons.LucideProps) => {
+    const LucideIcon = icons[name as keyof typeof icons] as icons.LucideIcon;
+    if (!LucideIcon) {
+        return <AppWindow {...props} />;
+    }
+    return <LucideIcon {...props} />;
+  };
 
   return (
     <div className="container mx-auto">
@@ -57,7 +66,7 @@ export function PasswordVault() {
                   <CardTitle className="text-lg font-medium">
                     {app.name}
                   </CardTitle>
-                  <FolderKey className="h-6 w-6 text-muted-foreground" />
+                  <Icon name={app.icon} className="h-6 w-6 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                   <CardDescription>

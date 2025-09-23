@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Application, PasswordEntry } from '@/lib/types';
 import { useToast } from './use-toast';
+import { getIconForAppName } from '@/lib/icon-map';
 
 const STORE_KEY = 'sifre-sandigi-data';
 
@@ -56,6 +57,7 @@ export function useAppStore() {
       id: crypto.randomUUID(),
       name: name.trim(),
       passwords: [],
+      icon: getIconForAppName(name.trim()),
     };
     setApps(prevApps => [...prevApps, newApp]);
     toast({ title: "Başarılı", description: `${name.trim()} uygulaması eklendi.`});

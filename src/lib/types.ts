@@ -9,4 +9,5 @@ export type Application = {
   id: string;
   name: string;
   passwords: PasswordEntry[];
+  icon: string; // Lucide icon name
 };
