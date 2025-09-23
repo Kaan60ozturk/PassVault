@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useAppStore } from "@/hooks/use-app-store";
 import { AddPasswordDialog } from "@/components/add-password-dialog";
 import { PasswordListItem } from "@/components/password-list-item";
@@ -7,11 +8,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Skeleton } from "@/components/ui/skeleton";
 import { notFound, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, KeyRound } from "lucide-react";
+import { ArrowLeft, KeyRound, Trash2 } from "lucide-react";
 import { Button } from "./ui/button";
+import { DeleteAppAlert } from "./delete-app-alert";
 
 export function PasswordDetailView({ appId }: { appId: string }) {
-  const { isLoaded, getAppById, addPassword } = useAppStore();
+  const { isLoaded, getAppById, addPassword, deleteApp } = useAppStore();
+  const [isAlertOpen, setIsAlertOpen] = useState(false);
   const app = getAppById(appId);
   const router = useRouter();
 
@@ -19,22 +22,37 @@ export function PasswordDetailView({ appId }: { appId: string }) {
     notFound();
   }
 
+  const handleDeleteApp = () => {
+    if (app) {
+      deleteApp(app.id);
+      router.push("/");
+    }
+  };
+
   const sortedPasswords = app?.passwords.sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime()) || [];
 
   return (
     <div className="container mx-auto">
-      <div className="flex items-center gap-4 mb-6">
-        <Button variant="outline" size="icon" className="h-8 w-8" asChild>
-            <Link href="/">
-                <ArrowLeft className="h-4 w-4" />
-                <span className="sr-only">Geri</span>
-            </Link>
-        </Button>
-        {isLoaded && app ? (
-            <h2 className="text-3xl font-bold tracking-tight">{app.name}</h2>
-        ) : (
-            <Skeleton className="h-9 w-48" />
-        )}
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-4">
+            <Button variant="outline" size="icon" className="h-8 w-8" asChild>
+                <Link href="/">
+                    <ArrowLeft className="h-4 w-4" />
+                    <span className="sr-only">Geri</span>
+                </Link>
+            </Button>
+            {isLoaded && app ? (
+                <h2 className="text-3xl font-bold tracking-tight">{app.name}</h2>
+            ) : (
+                <Skeleton className="h-9 w-48" />
+            )}
+        </div>
+         {isLoaded && app && (
+            <Button variant="destructive" size="sm" onClick={() => setIsAlertOpen(true)}>
+                <Trash2 className="mr-2 h-4 w-4" />
+                Uygulamayı Sil
+            </Button>
+         )}
       </div>
 
       <Card>
@@ -77,6 +95,15 @@ export function PasswordDetailView({ appId }: { appId: string }) {
           )}
         </CardContent>
       </Card>
+      
+      {app && (
+         <DeleteAppAlert
+            appName={app.name}
+            open={isAlertOpen}
+            onOpenChange={setIsAlertOpen}
+            onConfirm={handleDeleteApp}
+        />
+      )}
     </div>
   );
 }

@@ -97,5 +97,10 @@ export function useAppStore() {
     toast({ title: "Başarılı", description: "Yeni şifre eklendi." });
   }, [toast]);
 
-  return { isLoaded, apps, addApp, getAppById, addPassword };
+  const deleteApp = useCallback((appId: string) => {
+    setApps(prevApps => prevApps.filter(app => app.id !== appId));
+    toast({ title: "Silindi", description: "Uygulama başarıyla silindi." });
+  }, [toast]);
+
+  return { isLoaded, apps, addApp, getAppById, addPassword, deleteApp };
 }
