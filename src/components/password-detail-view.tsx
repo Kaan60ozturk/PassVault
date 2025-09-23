@@ -41,7 +41,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle>Şifre Geçmişi</CardTitle>
-            <CardDescription>
+            <CardDescription className="pt-2">
               Bu uygulama için kaydettiğiniz tüm şifreler.
             </CardDescription>
           </div>
