@@ -41,9 +41,9 @@ export function PasswordDetailView({ appId }: { appId: string }) {
     }
   };
   
-  const handleAddPassword = (value: string, startDate: Date, expiryDate?: Date) => {
+  const handleAddPassword = (value: string, startDate: Date, changeFrequency?: string) => {
     if (app) {
-      addPassword(app.id, value, startDate, expiryDate);
+      addPassword(app.id, value, startDate, changeFrequency);
     }
   }
 
