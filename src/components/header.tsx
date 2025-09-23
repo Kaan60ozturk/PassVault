@@ -13,19 +13,17 @@ export function Header() {
   const { searchTerm, setSearchTerm } = useAppStore();
   const [localSearch, setLocalSearch] = useState(searchTerm);
 
+  // Debounce search term changes
   useEffect(() => {
     const handler = setTimeout(() => {
       setSearchTerm(localSearch);
-    }, 300); // 300ms debounce
+    }, 300);
 
     return () => {
       clearTimeout(handler);
     };
   }, [localSearch, setSearchTerm]);
 
-  useEffect(() => {
-    setLocalSearch(searchTerm);
-  }, [searchTerm]);
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
