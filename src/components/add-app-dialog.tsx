@@ -71,22 +71,21 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
               Şifrelerini kaydetmek istediğiniz uygulamanın adını ve kategorisini girin.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-6 py-4">
-            <div className="grid grid-cols-5 items-center gap-4">
-              <Label htmlFor="name" className="text-right whitespace-nowrap col-span-2">Uygulama Adı</Label>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-[auto_1fr] items-center gap-4">
+              <Label htmlFor="name" className="text-right whitespace-nowrap">Uygulama Adı</Label>
               <Input
                 id="name"
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
                 placeholder="Örn: Instagram"
                 required
-                className="col-span-3"
               />
             </div>
-            <div className="grid grid-cols-5 items-center gap-4">
-              <Label htmlFor="category" className="text-right whitespace-nowrap col-span-2">Kategori</Label>
+            <div className="grid grid-cols-[auto_1fr] items-center gap-4">
+              <Label htmlFor="category" className="text-right whitespace-nowrap">Kategori</Label>
               <Select onValueChange={setAppCategory} value={appCategory} >
-                <SelectTrigger id="category" className="col-span-3">
+                <SelectTrigger id="category">
                   <SelectValue placeholder="Bir kategori seçin" />
                 </SelectTrigger>
                 <SelectContent>
