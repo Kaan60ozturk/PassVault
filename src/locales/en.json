@@ -105,8 +105,5 @@
   "Eğlence": "Entertainment",
   "Sağlık": "Health",
   "Diğer": "Other",
-  "dil": "Language",
-  "uygulamaAra": "Search for an app...",
-  "uygulamaBulunamadi": "No Application Found",
-  "aramaKriterleriniDegistir": "No application matching '{searchTerm}' was found. Try changing your search criteria."
+  "dil": "Language"
 }

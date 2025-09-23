@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { Application, PasswordEntry } from '@/lib/types';
 import { useToast } from './use-toast';
 import { getIconForAppName } from '@/lib/icon-map';
@@ -12,7 +12,6 @@ const STORE_KEY = 'sifre-sandigi-data';
 export function useAppStore() {
   const [apps, setApps] = useState<Application[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
   const { toast } = useToast();
   const langContext = useLanguage();
   const t = langContext.t;
@@ -138,13 +137,6 @@ export function useAppStore() {
       });
     }
   }, [toast, t]);
-  
-  const filteredApps = useMemo(() => {
-    if (!searchTerm) return apps;
-    return apps.filter(app =>
-      app.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-  }, [apps, searchTerm]);
 
-  return { isLoaded, apps, addApp, getAppById, addPassword, deleteApp, deleteAllData, searchTerm, setSearchTerm, filteredApps };
+  return { isLoaded, apps, addApp, getAppById, addPassword, deleteApp, deleteAllData };
 }

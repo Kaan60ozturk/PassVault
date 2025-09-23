@@ -13,12 +13,12 @@ import {
   CardFooter
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AppWindow, FolderKey, SearchX } from "lucide-react";
+import { AppWindow, FolderKey } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { useLanguage } from "@/hooks/use-language";
 
 export function PasswordVault() {
-  const { isLoaded, filteredApps, addApp, searchTerm } = useAppStore();
+  const { isLoaded, apps, addApp } = useAppStore();
   const { t } = useLanguage();
 
   const Icon = ({ name, ...props }: { name: string } & icons.LucideProps) => {
@@ -29,7 +29,7 @@ export function PasswordVault() {
     return <LucideIcon {...props} />;
   };
   
-  const hasApps = useAppStore(state => state.apps.length > 0);
+  const hasApps = apps.length > 0;
 
   return (
     <div className="container mx-auto">
@@ -63,23 +63,9 @@ export function PasswordVault() {
         </div>
       )}
       
-      {isLoaded && hasApps && filteredApps.length === 0 && searchTerm && (
-         <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm mt-10">
-            <div className="flex flex-col items-center gap-2 text-center py-20">
-              <SearchX className="h-16 w-16 text-muted-foreground" />
-              <h3 className="text-2xl font-bold tracking-tight">
-                {t('uygulamaBulunamadi')}
-              </h3>
-              <p className="text-sm text-muted-foreground max-w-sm">
-                {t('aramaKriterleriniDegistir', { searchTerm })}
-              </p>
-            </div>
-          </div>
-      )}
-
-      {isLoaded && filteredApps.length > 0 && (
+      {isLoaded && apps.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredApps.map((app) => (
+          {apps.map((app) => (
             <Link href={`/uygulamalar/${app.id}`} key={app.id}>
               <Card className="hover:shadow-lg hover:border-primary transition-all duration-200 h-full flex flex-col">
                 <CardHeader>
