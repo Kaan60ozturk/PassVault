@@ -74,7 +74,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-[480px]">
-          <form onSubmit={handleSubmit(onSubmit)}>
+          <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
             <DialogHeader>
               <DialogTitle>Yeni Şifre Ekle</DialogTitle>
               <DialogDescription>
