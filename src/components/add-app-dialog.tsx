@@ -75,8 +75,8 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
               Şifrelerini kaydetmek istediğiniz uygulamanın adını ve kategorisini girin.
             </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4 py-4">
-            <div className="space-y-2">
+          <div className="flex flex-col items-center gap-4 py-4">
+            <div className="grid w-full max-w-sm items-center gap-1.5">
               <Label htmlFor="name">Uygulama Adı</Label>
               <Input
                 id="name"
@@ -86,7 +86,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
                 required
               />
             </div>
-            <div className="space-y-2">
+            <div className="grid w-full max-w-sm items-center gap-1.5">
               <Label htmlFor="category">Kategori</Label>
               <Select onValueChange={setAppCategory} value={appCategory} required>
                 <SelectTrigger id="category">
@@ -101,7 +101,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
             </div>
           </div>
           <DialogFooter>
-            <Button type="submit" className="w-full">Kaydet</Button>
+            <Button type="submit" className="w-full">Ekle</Button>
           </DialogFooter>
         </form>
       </DialogContent>
