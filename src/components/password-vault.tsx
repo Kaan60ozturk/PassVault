@@ -62,7 +62,7 @@ export function PasswordVault() {
           {apps.map((app) => (
             <Link href={`/uygulamalar/${app.id}`} key={app.id}>
               <Card className="hover:shadow-lg hover:border-primary transition-all duration-200 h-full flex flex-col">
-                <CardHeader className="flex-grow flex flex-col justify-center">
+                <CardHeader className="flex-grow flex flex-col">
                     <div className="flex items-center justify-between">
                         <CardTitle className="text-lg font-medium">
                             {app.name}
