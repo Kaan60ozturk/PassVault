@@ -48,19 +48,18 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
               Şifrelerini kaydetmek istediğiniz uygulamanın adını girin.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">
-                Uygulama Adı:
-              </Label>
-              <Input
-                id="name"
-                value={appName}
-                onChange={(e) => setAppName(e.target.value)}
-                placeholder="Örn: Instagram"
-                required
-              />
-            </div>
+          <div className="grid grid-cols-4 items-center gap-4 py-4">
+            <Label htmlFor="name" className="whitespace-nowrap">
+              Uygulama Adı:
+            </Label>
+            <Input
+              id="name"
+              value={appName}
+              onChange={(e) => setAppName(e.target.value)}
+              placeholder="Örn: Instagram"
+              required
+              className="col-span-3"
+            />
           </div>
           <DialogFooter>
             <Button type="submit">Kaydet</Button>
