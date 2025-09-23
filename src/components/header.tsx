@@ -11,26 +11,21 @@ import { useEffect, useState } from "react";
 export function Header() {
   const { t } = useLanguage();
   const { searchTerm, setSearchTerm } = useAppStore();
-  const [localSearch, setLocalSearch] = useState(searchTerm || "");
+  const [query, setQuery] = useState(searchTerm || "");
 
-  // Debounce search term changes
+  // Debounce mekanizması
   useEffect(() => {
-    const handler = setTimeout(() => {
-      // Avoid setting search term if it hasn't changed from the store's perspective
-      if (localSearch !== searchTerm) {
-        setSearchTerm(localSearch);
-      }
+    const timeout = setTimeout(() => {
+      setSearchTerm(query);
     }, 300);
 
-    return () => {
-      clearTimeout(handler);
-    };
-  }, [localSearch, searchTerm, setSearchTerm]);
+    return () => clearTimeout(timeout);
+  }, [query, setSearchTerm]);
 
   // Sync local search with global search term if it changes from elsewhere
   useEffect(() => {
-    if (searchTerm !== localSearch) {
-      setLocalSearch(searchTerm || "");
+    if (searchTerm !== query) {
+      setQuery(searchTerm || "");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchTerm]);
@@ -41,6 +36,7 @@ export function Header() {
       <Link
         href="/"
         className="flex items-center gap-2 text-lg font-semibold md:text-base"
+        onClick={() => setSearchTerm("")}
       >
         <KeyRound className="h-6 w-6 text-primary" />
         <h1 className="text-xl font-bold">{t('sifreSandigi')}</h1>
@@ -52,8 +48,8 @@ export function Header() {
             type="search"
             placeholder={t('uygulamaAra')}
             className="pl-10 w-48 md:w-64"
-            value={localSearch}
-            onChange={(e) => setLocalSearch(e.target.value)}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
           />
         </div>
         <SettingsSheet />
