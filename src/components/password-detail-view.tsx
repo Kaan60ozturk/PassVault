@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAppStore } from "@/hooks/use-app-store";
 import { AddPasswordDialog } from "@/components/add-password-dialog";
 import { PasswordListItem } from "@/components/password-list-item";
@@ -15,12 +15,24 @@ import { DeleteAppAlert } from "./delete-app-alert";
 export function PasswordDetailView({ appId }: { appId: string }) {
   const { isLoaded, getAppById, addPassword, deleteApp } = useAppStore();
   const [isAlertOpen, setIsAlertOpen] = useState(false);
-  const app = getAppById(appId);
   const router = useRouter();
+  
+  // Use a local state to hold the app data to prevent re-renders with undefined app
+  const [app, setApp] = useState(() => getAppById(appId));
 
-  if (isLoaded && !app) {
-    notFound();
-  }
+  useEffect(() => {
+    if (isLoaded) {
+      const currentApp = getAppById(appId);
+      if (!currentApp) {
+        // If app is deleted (e.g. from another tab), push home.
+        // Or if the app never existed, show notFound after a brief moment.
+        const timer = setTimeout(() => notFound(), 200);
+        return () => clearTimeout(timer);
+      }
+      setApp(currentApp);
+    }
+  }, [isLoaded, appId, getAppById]);
+
 
   const handleDeleteApp = () => {
     if (app) {
@@ -73,7 +85,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
             </div>
           )}
 
-          {isLoaded && sortedPasswords.length === 0 && (
+          {isLoaded && app && sortedPasswords.length === 0 && (
             <div className="flex flex-col items-center justify-center text-center py-12 border-2 border-dashed rounded-lg">
                 <KeyRound className="h-12 w-12 text-muted-foreground mb-4" />
                 <h3 className="text-xl font-semibold">Henüz Şifre Kaydedilmemiş</h3>
@@ -86,7 +98,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
             </div>
           )}
 
-          {isLoaded && sortedPasswords.length > 0 && (
+          {isLoaded && app && sortedPasswords.length > 0 && (
             <div className="space-y-4">
               {sortedPasswords.map((password) => (
                 <PasswordListItem key={password.id} password={password} />
