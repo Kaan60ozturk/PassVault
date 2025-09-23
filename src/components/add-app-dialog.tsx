@@ -84,13 +84,13 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
                 placeholder="Örn: Instagram"
-                required
+                
                 className="col-span-2"
               />
             </div>
             <div className="grid grid-cols-3 items-center gap-4">
               <Label htmlFor="category" className="text-right">Kategori</Label>
-              <Select onValueChange={setAppCategory} value={appCategory}>
+              <Select onValueChange={setAppCategory} value={appCategory} >
                 <SelectTrigger id="category" className="col-span-2">
                   <SelectValue placeholder="Bir kategori seçin" />
                 </SelectTrigger>

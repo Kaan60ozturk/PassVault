@@ -45,8 +45,12 @@ export function useAppStore() {
   }, [apps, isLoaded, toast]);
 
   const addApp = useCallback((name: string, category: string) => {
-    if (!name.trim()) {
-      toast({ title: "Hata", description: "Uygulama adı boş olamaz.", variant: 'destructive'});
+    if (!appName.trim() || !appCategory) {
+      toast({
+        title: "Eksik Bilgi",
+        description: "Lütfen tüm alanları doldurun.",
+        variant: "destructive",
+      });
       return;
     }
     if (apps.some(app => app.name.toLowerCase() === name.trim().toLowerCase())) {
