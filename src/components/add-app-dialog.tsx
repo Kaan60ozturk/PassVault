@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from "./ui/select";
 import { DialogTrigger } from "./ui/dialog";
+import { useToast } from "@/hooks/use-toast";
 
 interface AddAppDialogProps {
   onAddApp: (name: string, category: string) => void;
@@ -43,11 +44,16 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
   const [open, setOpen] = useState(false);
   const [appName, setAppName] = useState("");
   const [appCategory, setAppCategory] = useState("");
+  const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!appName || !appCategory) {
-      // Optional: Add some user feedback if fields are empty
+    if (!appName.trim() || !appCategory) {
+      toast({
+        title: "Eksik Bilgi",
+        description: "Lütfen tüm alanları doldurun.",
+        variant: "destructive",
+      });
       return;
     }
     onAddApp(appName, appCategory);
@@ -85,7 +91,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
             </div>
             <div className="grid grid-cols-3 items-center gap-4">
               <Label htmlFor="category" className="text-right">Kategori</Label>
-              <Select onValueChange={setAppCategory} value={appCategory} required>
+              <Select onValueChange={setAppCategory} value={appCategory}>
                 <SelectTrigger id="category" className="col-span-2">
                   <SelectValue placeholder="Bir kategori seçin" />
                 </SelectTrigger>
