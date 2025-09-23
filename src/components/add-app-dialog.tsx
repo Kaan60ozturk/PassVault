@@ -40,7 +40,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
           </span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[480px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle>Yeni Uygulama Ekle</DialogTitle>
@@ -49,8 +49,8 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="name" className="text-right whitespace-nowrap">
+            <div className="grid grid-cols-5 items-center gap-4">
+              <Label htmlFor="name" className="text-right whitespace-nowrap col-span-2">
                 Uygulama Adı
               </Label>
               <Input
