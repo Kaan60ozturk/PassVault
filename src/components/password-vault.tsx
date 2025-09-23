@@ -18,10 +18,8 @@ import { Badge } from "./ui/badge";
 import { useLanguage } from "@/hooks/use-language";
 
 export function PasswordVault() {
-  const { isLoaded, apps } = useAppStore();
+  const { isLoaded, apps, addApp } = useAppStore();
   const { t } = useLanguage();
-
-  const addApp = useAppStore((state) => state.addApp);
 
   const Icon = ({ name, ...props }: { name: string } & icons.LucideProps) => {
     const LucideIcon = icons[name as keyof typeof icons] as icons.LucideIcon;
