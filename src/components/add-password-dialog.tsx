@@ -22,12 +22,13 @@ import { DatePicker } from "./ui/date-picker";
 import { GeneratePasswordTool } from "./generate-password-tool";
 
 interface AddPasswordDialogProps {
-  onAddPassword: (value: string, startDate: Date) => void;
+  onAddPassword: (value: string, startDate: Date, expiryDate?: Date) => void;
 }
 
 const passwordSchema = z.object({
   password: z.string().min(1, "Şifre boş olamaz."),
   startDate: z.date({ required_error: "Başlangıç tarihi gereklidir." }),
+  expiryDate: z.date().optional(),
 });
 
 export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
@@ -54,7 +55,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
   const passwordValue = watch("password");
 
   const onSubmit = (data: z.infer<typeof passwordSchema>) => {
-    onAddPassword(data.password, data.startDate);
+    onAddPassword(data.password, data.startDate, data.expiryDate);
     reset();
     setShowPassword(false);
     setOpen(false);
@@ -78,7 +79,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
             <DialogHeader>
               <DialogTitle>Yeni Şifre Ekle</DialogTitle>
               <DialogDescription>
-                Yeni şifrenizi ve kullanım başlangıç tarihini girin.
+                Yeni şifrenizi ve geçerlilik tarihlerini girin.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
@@ -86,8 +87,8 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                 <Label htmlFor="password">Şifre</Label>
                 <div className="relative">
                    {/* Dummy fields to trick password managers */}
-                  <input type="text" name="username" className="hidden" />
-                  <input type="password" name="password" className="hidden" />
+                  <input type="text" name="username" style={{ display: 'none' }} />
+                  <input type="password" name="password" style={{ display: 'none' }} />
                   <Controller
                     name="password"
                     control={control}
@@ -118,16 +119,29 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label>Başlangıç Tarihi</Label>
-                 <Controller
-                    name="startDate"
-                    control={control}
-                    render={({ field }) => (
-                        <DatePicker date={field.value} setDate={field.onChange} className="w-full"/>
-                    )}
-                 />
-                {errors.startDate && <p className="text-sm text-destructive">{errors.startDate.message}</p>}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Başlangıç Tarihi</Label>
+                  <Controller
+                      name="startDate"
+                      control={control}
+                      render={({ field }) => (
+                          <DatePicker date={field.value} setDate={field.onChange} className="w-full"/>
+                      )}
+                  />
+                  {errors.startDate && <p className="text-sm text-destructive">{errors.startDate.message}</p>}
+                </div>
+                 <div className="space-y-2">
+                  <Label>Son Kullanma Tarihi (İsteğe Bağlı)</Label>
+                  <Controller
+                      name="expiryDate"
+                      control={control}
+                      render={({ field }) => (
+                          <DatePicker date={field.value} setDate={field.onChange} className="w-full"/>
+                      )}
+                  />
+                  {errors.expiryDate && <p className="text-sm text-destructive">{errors.expiryDate.message}</p>}
+                </div>
               </div>
 
                <Button type="button" variant="default" className="w-full" onClick={() => setIsGeneratorOpen(true)}>

@@ -72,7 +72,7 @@ export function useAppStore() {
     return apps.find(app => app.id === id);
   }, [apps]);
 
-  const addPassword = useCallback((appId: string, passwordValue: string, startDate: Date) => {
+  const addPassword = useCallback((appId: string, passwordValue: string, startDate: Date, expiryDate?: Date) => {
     setApps(prevApps => {
       return prevApps.map(app => {
         if (app.id === appId) {
@@ -92,6 +92,7 @@ export function useAppStore() {
             value: passwordValue,
             startDate: startDate.toISOString(),
             endDate: null,
+            expiryDate: expiryDate ? expiryDate.toISOString() : null,
           };
           
           return { ...app, passwords: [...updatedPasswords, newPassword] };

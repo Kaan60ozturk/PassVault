@@ -31,7 +31,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
       }
       setApp(currentApp);
     }
-  }, [isLoaded, appId, getAppById]);
+  }, [isLoaded, appId, getAppById, app]);
 
 
   const handleDeleteApp = () => {
@@ -40,6 +40,12 @@ export function PasswordDetailView({ appId }: { appId: string }) {
       router.push("/");
     }
   };
+  
+  const handleAddPassword = (value: string, startDate: Date, expiryDate?: Date) => {
+    if (app) {
+      addPassword(app.id, value, startDate, expiryDate);
+    }
+  }
 
   const sortedPasswords = app?.passwords.sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime()) || [];
 
@@ -75,7 +81,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
               Bu uygulama için kaydettiğiniz tüm şifreler.
             </CardDescription>
           </div>
-          {isLoaded && app && <AddPasswordDialog onAddPassword={(value, date) => addPassword(app.id, value, date)} />}
+          {isLoaded && app && <AddPasswordDialog onAddPassword={handleAddPassword} />}
         </CardHeader>
         <CardContent>
           {!isLoaded && (
@@ -93,7 +99,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
                     Bu uygulama için ilk şifrenizi ekleyerek başlayın.
                 </p>
                 <div className="mt-4">
-                    {app && <AddPasswordDialog onAddPassword={(value, date) => addPassword(app.id, value, date)} />}
+                    {app && <AddPasswordDialog onAddPassword={handleAddPassword} />}
                 </div>
             </div>
           )}

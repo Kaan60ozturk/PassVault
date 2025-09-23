@@ -3,6 +3,7 @@ export type PasswordEntry = {
   value: string;
   startDate: string; // ISO string
   endDate: string | null; // ISO string or null
+  expiryDate?: string | null; // ISO string or null
 };
 
 export type Application = {

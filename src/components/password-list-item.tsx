@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { format } from "date-fns";
+import { format, formatDistanceToNow, differenceInDays } from "date-fns";
 import { tr } from "date-fns/locale";
-import { Eye, EyeOff, Copy, Check } from "lucide-react";
+import { Eye, EyeOff, Copy, Check, AlertTriangle, CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PasswordEntry } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 interface PasswordListItemProps {
   password: PasswordEntry;
@@ -31,9 +32,42 @@ export function PasswordListItem({ password }: PasswordListItemProps) {
   
   const isCurrent = password.endDate === null;
 
+  const getExpiryInfo = () => {
+    if (!isCurrent || !password.expiryDate) return null;
+
+    const expiry = new Date(password.expiryDate);
+    const now = new Date();
+    const daysUntilExpiry = differenceInDays(expiry, now);
+    
+    if (daysUntilExpiry < 0) {
+      return {
+        text: `Süresi ${formatDistanceToNow(expiry, { addSuffix: true, locale: tr })} doldu`,
+        color: "text-red-600 dark:text-red-500",
+        icon: <AlertTriangle className="h-4 w-4" />,
+      };
+    }
+    if (daysUntilExpiry <= 7) {
+      return {
+        text: `Süresi ${formatDistanceToNow(expiry, { addSuffix: true, locale: tr })} dolacak`,
+        color: "text-yellow-600 dark:text-yellow-500",
+        icon: <AlertTriangle className="h-4 w-4" />,
+      };
+    }
+    return {
+      text: `Son Kullanma: ${format(expiry, "d MMMM yyyy", { locale: tr })}`,
+      color: "text-muted-foreground",
+      icon: <CalendarClock className="h-4 w-4" />,
+    };
+  };
+
+  const expiryInfo = getExpiryInfo();
+
   return (
-    <div className={`p-4 rounded-lg border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${isCurrent ? 'bg-primary/5 border-primary/20' : ''}`}>
-      <div className="flex-1">
+    <div className={cn(
+      "p-4 rounded-lg border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4",
+      isCurrent && 'bg-primary/5 border-primary/20'
+    )}>
+      <div className="flex-1 space-y-2">
         <div className="flex items-center gap-2">
             <p className="font-mono text-lg">
             {isVisible ? password.value : "•".repeat(12)}
@@ -44,9 +78,17 @@ export function PasswordListItem({ password }: PasswordListItemProps) {
                 </span>
             )}
         </div>
-        <p className="text-sm text-muted-foreground mt-1">
-          Kullanım: {formattedStartDate} - {formattedEndDate}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <p className="text-muted-foreground">
+            Kullanım: {formattedStartDate} - {formattedEndDate}
+          </p>
+          {expiryInfo && (
+              <div className={cn("flex items-center gap-1.5", expiryInfo.color)}>
+                {expiryInfo.icon}
+                <span className="font-medium">{expiryInfo.text}</span>
+              </div>
+          )}
+        </div>
       </div>
       <div className="flex items-center gap-2">
         <Button variant="ghost" size="icon" onClick={() => setIsVisible(!isVisible)} aria-label={isVisible ? "Şifreyi gizle" : "Şifreyi göster"}>
