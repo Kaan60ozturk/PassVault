@@ -32,7 +32,6 @@ const categories = [
   "Video İzleme",
   "E-posta",
   "İş",
-  "Eğlence",
   "Alışveriş",
   "Oyun",
   "Eğitim",

@@ -103,5 +103,20 @@ export function useAppStore() {
     toast({ title: "Silindi", description: "Uygulama başarıyla silindi." });
   }, [toast]);
 
-  return { isLoaded, apps, addApp, getAppById, addPassword, deleteApp };
+  const deleteAllData = useCallback(() => {
+    setApps([]);
+     try {
+      window.localStorage.removeItem(STORE_KEY);
+      toast({ title: "Tüm Veriler Silindi", description: "Tüm uygulama ve şifreleriniz başarıyla silindi." });
+    } catch (error) {
+       console.error('Failed to clear data from localStorage', error);
+       toast({
+        title: 'Hata',
+        description: 'Veriler silinirken bir hata oluştu.',
+        variant: 'destructive',
+      });
+    }
+  }, [toast]);
+
+  return { isLoaded, apps, addApp, getAppById, addPassword, deleteApp, deleteAllData };
 }
