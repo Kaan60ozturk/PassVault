@@ -68,8 +68,8 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
         <form onSubmit={handleSubmit}>
-          <DialogHeader className="text-center">
-            <DialogTitle>Yeni Uygulama Ekle</DialogTitle>
+          <DialogHeader>
+            <DialogTitle className="text-center">         Yeni Uygulama Ekle</DialogTitle>
           </DialogHeader>
           <div className="flex flex-col items-center gap-4 py-4">
             <div className="grid w-full max-w-sm items-center gap-1.5">
