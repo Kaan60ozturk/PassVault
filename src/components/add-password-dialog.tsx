@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { KeyRound, Plus, Sparkles } from "lucide-react";
+import { Eye, EyeOff, Plus, Sparkles } from "lucide-react";
 import { PasswordStrengthIndicator } from "./password-strength-indicator";
 import { DatePicker } from "./ui/date-picker";
 import { GeneratePasswordTool } from "./generate-password-tool";
@@ -33,6 +33,8 @@ const passwordSchema = z.object({
 export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
   const [open, setOpen] = useState(false);
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
 
   const {
     handleSubmit,
@@ -54,6 +56,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
   const onSubmit = (data: z.infer<typeof passwordSchema>) => {
     onAddPassword(data.password, data.startDate);
     reset();
+    setShowPassword(false);
     setOpen(false);
   };
 
@@ -81,13 +84,35 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
                 <Label htmlFor="password">Şifre</Label>
-                <Controller
-                  name="password"
-                  control={control}
-                  render={({ field }) => <Input id="password" type="password" {...field} />}
-                />
+                <div className="relative">
+                  <Controller
+                    name="password"
+                    control={control}
+                    render={({ field }) => (
+                      <Input 
+                        id="password" 
+                        type={showPassword ? "text" : "password"}
+                        autoComplete="new-password"
+                        className="pr-10" 
+                        {...field} 
+                      />
+                    )}
+                  />
+                  <Button 
+                    type="button" 
+                    variant="ghost" 
+                    size="icon" 
+                    className="absolute inset-y-0 right-0 h-full px-3 text-muted-foreground"
+                    onClick={() => setShowPassword(prev => !prev)}
+                    aria-label={showPassword ? "Şifreyi gizle" : "Şifreyi göster"}
+                  >
+                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </Button>
+                </div>
                 {errors.password && <p className="text-sm text-destructive">{errors.password.message}</p>}
-                <PasswordStrengthIndicator password={passwordValue} />
+                <div className="min-h-[2rem]">
+                  <PasswordStrengthIndicator password={passwordValue} />
+                </div>
               </div>
 
               <div className="space-y-2">
