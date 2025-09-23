@@ -49,8 +49,8 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="name" className="text-right">
                 Uygulama Adı
               </Label>
               <Input
@@ -59,6 +59,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
                 onChange={(e) => setAppName(e.target.value)}
                 placeholder="Örn: Instagram"
                 required
+                className="col-span-3"
               />
             </div>
           </div>
