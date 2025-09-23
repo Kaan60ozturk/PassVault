@@ -100,7 +100,6 @@ export function useAppStore() {
 
   const deleteApp = useCallback((appId: string) => {
     setApps(prevApps => prevApps.filter(app => app.id !== appId));
-    router.push("/");
     toast({ title: "Silindi", description: "Uygulama başarıyla silindi." });
   }, [toast]);
 
