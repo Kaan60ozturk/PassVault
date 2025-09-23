@@ -47,6 +47,10 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!appName || !appCategory) {
+      // Optional: Add some user feedback if fields are empty
+      return;
+    }
     onAddApp(appName, appCategory);
     setAppName("");
     setAppCategory("");
@@ -65,28 +69,27 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
         <form onSubmit={handleSubmit}>
-          <DialogHeader>
+          <DialogHeader className="text-center">
             <DialogTitle>Yeni Uygulama Ekle</DialogTitle>
             <DialogDescription>
               Şifrelerini kaydetmek istediğiniz uygulamanın adını ve kategorisini girin.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-[1fr_2fr] items-center gap-4">
-              <Label htmlFor="name" className="text-right whitespace-nowrap">Uygulama Adı</Label>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Uygulama Adı</Label>
               <Input
                 id="name"
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
                 placeholder="Örn: Instagram"
                 required
-                className="col-span-1"
               />
             </div>
-            <div className="grid grid-cols-[1fr_2fr] items-center gap-4">
-              <Label htmlFor="category" className="text-right whitespace-nowrap">Kategori</Label>
-              <Select onValueChange={setAppCategory} value={appCategory} >
-                <SelectTrigger id="category" className="col-span-1">
+            <div className="space-y-2">
+              <Label htmlFor="category">Kategori</Label>
+              <Select onValueChange={setAppCategory} value={appCategory} required>
+                <SelectTrigger id="category">
                   <SelectValue placeholder="Bir kategori seçin" />
                 </SelectTrigger>
                 <SelectContent position="popper">
@@ -98,7 +101,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
             </div>
           </div>
           <DialogFooter>
-            <Button type="submit">Kaydet</Button>
+            <Button type="submit" className="w-full">Kaydet</Button>
           </DialogFooter>
         </form>
       </DialogContent>
