@@ -34,6 +34,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
   const [open, setOpen] = useState(false);
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
 
 
   const {
@@ -75,10 +76,6 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
         </DialogTrigger>
         <DialogContent className="sm:max-w-[480px]">
           <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
-            {/* Dummy fields to trick autocomplete */}
-            <input type="text" name="username" autoComplete="username" className="hidden" style={{display: 'none'}} />
-            <input type="password" name="password" autoComplete="new-password" className="hidden" style={{display: 'none'}} />
-
             <DialogHeader>
               <DialogTitle>Yeni Şifre Ekle</DialogTitle>
               <DialogDescription>
@@ -131,7 +128,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                 {errors.startDate && <p className="text-sm text-destructive">{errors.startDate.message}</p>}
               </div>
 
-               <Button type="button" variant="outline" className="w-full" onClick={() => setIsGeneratorOpen(true)}>
+               <Button type="button" variant="default" className="w-full" onClick={() => setIsGeneratorOpen(true)}>
                   <Sparkles className="mr-2 h-4 w-4" />
                   Güvenli Şifre Oluştur
                </Button>
