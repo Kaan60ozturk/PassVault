@@ -11,18 +11,29 @@ import { useEffect, useState } from "react";
 export function Header() {
   const { t } = useLanguage();
   const { searchTerm, setSearchTerm } = useAppStore();
-  const [localSearch, setLocalSearch] = useState(searchTerm);
+  const [localSearch, setLocalSearch] = useState(searchTerm || "");
 
   // Debounce search term changes
   useEffect(() => {
     const handler = setTimeout(() => {
-      setSearchTerm(localSearch);
+      // Avoid setting search term if it hasn't changed from the store's perspective
+      if (localSearch !== searchTerm) {
+        setSearchTerm(localSearch);
+      }
     }, 300);
 
     return () => {
       clearTimeout(handler);
     };
-  }, [localSearch, setSearchTerm]);
+  }, [localSearch, searchTerm, setSearchTerm]);
+
+  // Sync local search with global search term if it changes from elsewhere
+  useEffect(() => {
+    if (searchTerm !== localSearch) {
+      setLocalSearch(searchTerm || "");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchTerm]);
 
 
   return (
