@@ -34,7 +34,6 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
   const [open, setOpen] = useState(false);
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [isPasswordInput, setIsPasswordInput] = useState(false);
 
 
   const {
@@ -58,13 +57,11 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
     onAddPassword(data.password, data.startDate);
     reset();
     setShowPassword(false);
-    setIsPasswordInput(false);
     setOpen(false);
   };
 
   const handleUseGeneratedPassword = (generatedPassword: string) => {
     setValue("password", generatedPassword);
-    setIsPasswordInput(true);
     setIsGeneratorOpen(false);
   };
 
@@ -78,6 +75,10 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
         </DialogTrigger>
         <DialogContent className="sm:max-w-[480px]">
           <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
+            {/* Dummy fields to trick autocomplete */}
+            <input type="text" name="username" autoComplete="username" className="hidden" style={{display: 'none'}} />
+            <input type="password" name="password" autoComplete="new-password" className="hidden" style={{display: 'none'}} />
+
             <DialogHeader>
               <DialogTitle>Yeni Şifre Ekle</DialogTitle>
               <DialogDescription>
@@ -94,10 +95,9 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                     render={({ field }) => (
                       <Input 
                         id="password" 
-                        type={isPasswordInput && !showPassword ? "password" : "text"}
+                        type={showPassword ? "text" : "password"}
                         autoComplete="new-password"
                         className="pr-10" 
-                        onFocus={() => setIsPasswordInput(true)}
                         {...field} 
                       />
                     )}
