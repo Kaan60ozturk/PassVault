@@ -51,7 +51,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-5 items-center gap-4">
               <Label htmlFor="name" className="text-right whitespace-nowrap col-span-2">
-                Uygulama Adı
+                Uygulama Adı:
               </Label>
               <Input
                 id="name"
