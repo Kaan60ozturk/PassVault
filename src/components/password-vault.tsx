@@ -15,9 +15,11 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { AppWindow, FolderKey } from "lucide-react";
 import { Badge } from "./ui/badge";
+import { useLanguage } from "@/hooks/use-language";
 
 export function PasswordVault() {
   const { isLoaded, apps, addApp } = useAppStore();
+  const { t } = useLanguage();
 
   const Icon = ({ name, ...props }: { name: string } & icons.LucideProps) => {
     const LucideIcon = icons[name as keyof typeof icons] as icons.LucideIcon;
@@ -30,7 +32,7 @@ export function PasswordVault() {
   return (
     <div className="container mx-auto">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-3xl font-bold tracking-tight">Uygulamalarım</h2>
+        <h2 className="text-3xl font-bold tracking-tight">{t('uygulamalarim')}</h2>
         <AddAppDialog onAddApp={addApp} />
       </div>
 
@@ -47,10 +49,10 @@ export function PasswordVault() {
           <div className="flex flex-col items-center gap-2 text-center py-20">
             <FolderKey className="h-16 w-16 text-muted-foreground" />
             <h3 className="text-2xl font-bold tracking-tight">
-              Henüz uygulama eklemediniz
+              {t('henuzUygulamaEklenmedi')}
             </h3>
             <p className="text-sm text-muted-foreground max-w-sm">
-              Başlamak için şifrelerini kaydetmek istediğiniz bir uygulama ekleyin.
+              {t('baslamakIcinUygulamaEkle')}
             </p>
             <div className="mt-6">
               <AddAppDialog onAddApp={addApp} />
@@ -75,13 +77,13 @@ export function PasswordVault() {
                 <CardContent className="flex-grow">
                   <CardDescription>
                     {app.passwords.length > 0
-                      ? `${app.passwords.length} şifre kayıtlı`
-                      : "Henüz şifre yok"}
+                      ? `${app.passwords.length} ${t('sifreKayitli')}`
+                      : t('henuzSifreYok')}
                   </CardDescription>
                 </CardContent>
                 {app.category && (
                     <CardFooter>
-                        <Badge variant="secondary">{app.category}</Badge>
+                        <Badge variant="secondary">{t(app.category as any)}</Badge>
                     </CardFooter>
                 )}
               </Card>

@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { Progress } from "./ui/progress";
 import { getPasswordStrength } from "@/ai/actions";
 import { Skeleton } from "./ui/skeleton";
+import { useLanguage } from "@/hooks/use-language";
 
 interface PasswordStrengthIndicatorProps {
   password?: string;
@@ -13,11 +14,12 @@ export function PasswordStrengthIndicator({ password = "" }: PasswordStrengthInd
   const [strength, setStrength] = useState("Boş");
   const [feedback, setFeedback] = useState("Lütfen bir şifre girin.");
   const [loading, setLoading] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!password) {
-      setStrength("Boş");
-      setFeedback("Lütfen bir şifre girin.");
+      setStrength(t('bos'));
+      setFeedback(t('lutfenSifreGir'));
       return;
     }
 
@@ -35,23 +37,28 @@ export function PasswordStrengthIndicator({ password = "" }: PasswordStrengthInd
     return () => {
       clearTimeout(handler);
     };
-  }, [password]);
+  }, [password, t]);
+
+  const strengthKey = useMemo(() => {
+    const lowerStrength = strength.toLowerCase();
+    if (lowerStrength.includes('weak') || lowerStrength.includes('zayıf')) return 'zayif';
+    if (lowerStrength.includes('moderate') || lowerStrength.includes('orta')) return 'orta';
+    if (lowerStrength.includes('strong') || lowerStrength.includes('güçlü')) return 'guclu';
+    return 'bos';
+  }, [strength]);
 
   const { value, color } = useMemo(() => {
-    switch (strength.toLowerCase()) {
-      case "weak":
-      case "zayıf":
+    switch (strengthKey) {
+      case "zayif":
         return { value: 33, color: "bg-red-500" };
-      case "moderate":
       case "orta":
         return { value: 66, color: "bg-yellow-500" };
-      case "strong":
-      case "güçlü":
+      case "guclu":
         return { value: 100, color: "bg-green-500" };
       default:
         return { value: 0, color: "bg-muted" };
     }
-  }, [strength]);
+  }, [strengthKey]);
 
   return (
     <div className="space-y-2 mt-2">
@@ -60,7 +67,7 @@ export function PasswordStrengthIndicator({ password = "" }: PasswordStrengthInd
         {loading && <Skeleton className="h-4 w-1/2" />}
         {!loading && (
           <p>
-            <span className="font-semibold">{strength}:</span> {feedback}
+            <span className="font-semibold">{t(strengthKey as any)}:</span> {feedback}
           </p>
         )}
       </div>

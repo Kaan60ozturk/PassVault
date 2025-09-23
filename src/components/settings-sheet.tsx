@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Moon, Sun, Settings, Trash2 } from "lucide-react"
+import { Moon, Sun, Settings, Trash2, Languages } from "lucide-react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
@@ -17,11 +17,13 @@ import { RadioGroup, RadioGroupItem } from "./ui/radio-group"
 import { Separator } from "./ui/separator"
 import { useAppStore } from "@/hooks/use-app-store"
 import { DeleteAllDataAlert } from "./delete-all-data-alert"
+import { useLanguage } from "@/hooks/use-language"
 
 export function SettingsSheet() {
   const { theme, setTheme } = useTheme()
   const { deleteAllData } = useAppStore();
   const [isAlertOpen, setIsAlertOpen] = React.useState(false);
+  const { locale, setLocale, t } = useLanguage();
 
   const handleConfirmDelete = () => {
     deleteAllData();
@@ -34,16 +36,16 @@ export function SettingsSheet() {
         <SheetTrigger asChild>
           <Button variant="outline" size="icon">
             <Settings className="h-[1.2rem] w-[1.2rem] transition-all" />
-            <span className="sr-only">Ayarları Aç</span>
+            <span className="sr-only">{t('ayarlariAc')}</span>
           </Button>
         </SheetTrigger>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Ayarlar</SheetTitle>
+            <SheetTitle>{t('ayarlar')}</SheetTitle>
           </SheetHeader>
           <div className="grid gap-6 py-6">
             <div className="grid gap-3">
-              <Label>Tema</Label>
+              <Label>{t('tema')}</Label>
               <RadioGroup
                 value={theme}
                 onValueChange={setTheme}
@@ -56,7 +58,7 @@ export function SettingsSheet() {
                     className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
                   >
                     <Sun className="mb-2 h-6 w-6" />
-                    Aydınlık
+                    {t('aydinlik')}
                   </Label>
                 </div>
                 <div>
@@ -66,7 +68,7 @@ export function SettingsSheet() {
                     className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
                   >
                     <Moon className="mb-2 h-6 w-6" />
-                    Karanlık
+                    {t('karanlik')}
                   </Label>
                 </div>
                 <div>
@@ -76,20 +78,48 @@ export function SettingsSheet() {
                     className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
                   >
                     <Settings className="mb-2 h-6 w-6" />
-                    Sistem
+                    {t('sistem')}
                   </Label>
                 </div>
               </RadioGroup>
             </div>
             <Separator />
             <div className="grid gap-3">
-                <Label>Veri Yönetimi</Label>
+              <Label>{t('dil')}</Label>
+              <RadioGroup
+                value={locale}
+                onValueChange={(value) => setLocale(value as 'tr' | 'en')}
+                className="grid grid-cols-2 gap-4"
+              >
+                <div>
+                  <RadioGroupItem value="tr" id="tr" className="peer sr-only" />
+                  <Label
+                    htmlFor="tr"
+                    className="flex items-center justify-center gap-2 rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                  >
+                    🇹🇷 Türkçe
+                  </Label>
+                </div>
+                <div>
+                  <RadioGroupItem value="en" id="en" className="peer sr-only" />
+                  <Label
+                    htmlFor="en"
+                    className="flex items-center justify-center gap-2 rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                  >
+                    🇬🇧 English
+                  </Label>
+                </div>
+              </RadioGroup>
+            </div>
+            <Separator />
+            <div className="grid gap-3">
+                <Label>{t('veriYonetimi')}</Label>
                 <Button variant="destructive" onClick={() => setIsAlertOpen(true)}>
                     <Trash2 className="mr-2 h-4 w-4" />
-                    Tüm Verileri Sil
+                    {t('tumVerileriSil')}
                 </Button>
                 <p className="text-xs text-muted-foreground">
-                    Bu işlem tüm kayıtlı uygulamaları ve şifreleri kalıcı olarak siler. Bu işlem geri alınamaz.
+                    {t('veriSilmeUyarisi')}
                 </p>
             </div>
           </div>

@@ -10,6 +10,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { useLanguage } from "@/hooks/use-language";
 
 interface DeleteAllDataAlertProps {
   open: boolean;
@@ -22,19 +23,20 @@ export function DeleteAllDataAlert({
   onOpenChange,
   onConfirm,
 }: DeleteAllDataAlertProps) {
+  const { t } = useLanguage();
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Tüm Verileri Silmek Üzeresiniz!</AlertDialogTitle>
+          <AlertDialogTitle>{t('tumuVerileriSilmekUzeresiniz')}</AlertDialogTitle>
           <AlertDialogDescription>
-            Bu işlem geri alınamaz. Tüm kayıtlı uygulamalarınızı ve şifrelerinizi kalıcı olarak silecektir. Devam etmek istediğinizden emin misiniz?
+            {t('veriSilmeOnay')}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>İptal</AlertDialogCancel>
+          <AlertDialogCancel>{t('iptal')}</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-            Evet, Tümünü Sil
+            {t('evetTümünüSil')}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

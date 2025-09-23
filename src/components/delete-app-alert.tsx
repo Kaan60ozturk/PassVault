@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
+import { useLanguage } from "@/hooks/use-language";
 
 interface DeleteAppAlertProps {
   appName: string;
@@ -26,19 +27,18 @@ export function DeleteAppAlert({
   onOpenChange,
   onConfirm,
 }: DeleteAppAlertProps) {
+  const { t } = useLanguage();
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Emin misiniz?</AlertDialogTitle>
-          <AlertDialogDescription>
-            Bu işlem geri alınamaz. Bu, <strong>{appName}</strong> uygulamasını ve kayıtlı tüm şifrelerini kalıcı olarak silecektir.
-          </AlertDialogDescription>
+          <AlertDialogTitle>{t('eminMisin')}</AlertDialogTitle>
+          <AlertDialogDescription dangerouslySetInnerHTML={{ __html: t('uygulamaSilmeUyarisi', { appName }) }} />
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>İptal</AlertDialogCancel>
+          <AlertDialogCancel>{t('iptal')}</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-            Sil
+            {t('sil')}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

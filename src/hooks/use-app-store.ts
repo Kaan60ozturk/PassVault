@@ -5,6 +5,7 @@ import type { Application, PasswordEntry } from '@/lib/types';
 import { useToast } from './use-toast';
 import { getIconForAppName } from '@/lib/icon-map';
 import { addMonths, addYears } from 'date-fns';
+import { useLanguage } from './use-language';
 
 const STORE_KEY = 'sifre-sandigi-data';
 
@@ -12,6 +13,11 @@ export function useAppStore() {
   const [apps, setApps] = useState<Application[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
   const { toast } = useToast();
+  // We can't use useLanguage() here directly because this is not a component.
+  // We will get the 't' function from the toast hook.
+  // This is a bit of a hack, but it's the easiest way to get the t function.
+  const langContext = useLanguage();
+  const t = langContext.t;
 
   useEffect(() => {
     try {
@@ -22,13 +28,13 @@ export function useAppStore() {
     } catch (error) {
       console.error('Failed to load data from localStorage', error);
       toast({
-        title: 'Veri Yüklenemedi',
-        description: 'Kaydedilmiş şifreleriniz yüklenirken bir hata oluştu.',
+        title: t('veriYuklenemedi'),
+        description: t('veriYuklemeHatasi'),
         variant: 'destructive',
       });
     }
     setIsLoaded(true);
-  }, [toast]);
+  }, [toast, t]);
 
   useEffect(() => {
     if (isLoaded) {
@@ -37,25 +43,25 @@ export function useAppStore() {
       } catch (error) {
         console.error('Failed to save data to localStorage', error);
         toast({
-          title: 'Veri Kaydedilemedi',
-          description: 'Değişiklikleriniz kaydedilirken bir hata oluştu.',
+          title: t('veriKaydedilemedi'),
+          description: t('veriKaydetmeHatasi'),
           variant: 'destructive',
         });
       }
     }
-  }, [apps, isLoaded, toast]);
+  }, [apps, isLoaded, toast, t]);
 
   const addApp = useCallback((name: string, category: string) => {
     if (!name.trim() || !category) {
       toast({
-        title: "Eksik Bilgi",
-        description: "Lütfen tüm alanları doldurun.",
+        title: t('eksikBilgi'),
+        description: t('lutfenAlanlariDoldurun'),
         variant: "destructive",
       });
       return;
     }
     if (apps.some(app => app.name.toLowerCase() === name.trim().toLowerCase())) {
-      toast({ title: "Hata", description: "Bu uygulama zaten mevcut.", variant: 'destructive'});
+      toast({ title: t('hata'), description: t('buUygulamaMevcut'), variant: 'destructive'});
       return;
     }
     const newApp: Application = {
@@ -66,8 +72,8 @@ export function useAppStore() {
       icon: getIconForAppName(name.trim()),
     };
     setApps(prevApps => [...prevApps, newApp]);
-    toast({ title: "Başarılı", description: `${name.trim()} uygulaması eklendi.`});
-  }, [apps, toast]);
+    toast({ title: t('basarili'), description: t('uygulamaEklendi', { appName: name.trim() })});
+  }, [apps, toast, t]);
 
   const getAppById = useCallback((id: string) => {
     return apps.find(app => app.id === id);
@@ -89,7 +95,7 @@ export function useAppStore() {
           }
 
           let expiryDate: Date | null = null;
-          if (changeFrequency) {
+          if (changeFrequency && changeFrequency !== 'none') {
             const [value, unit] = changeFrequency.split('-');
             const amount = parseInt(value);
             if (unit === 'ay') {
@@ -112,28 +118,28 @@ export function useAppStore() {
         return app;
       });
     });
-    toast({ title: "Başarılı", description: "Yeni şifre eklendi." });
-  }, [toast]);
+    toast({ title: t('basarili'), description: t('sifreEklendi') });
+  }, [toast, t]);
 
   const deleteApp = useCallback((appId: string) => {
     setApps(prevApps => prevApps.filter(app => app.id !== appId));
-    toast({ title: "Silindi", description: "Uygulama başarıyla silindi." });
-  }, [toast]);
+    toast({ title: t('silindi'), description: t('uygulamaSilindi') });
+  }, [toast, t]);
 
   const deleteAllData = useCallback(() => {
     setApps([]);
      try {
       window.localStorage.removeItem(STORE_KEY);
-      toast({ title: "Tüm Veriler Silindi", description: "Tüm uygulama ve şifreleriniz başarıyla silindi." });
+      toast({ title: t('tumVerilerSilindi'), description: t('tumVerilerSilindiAciklama') });
     } catch (error) {
        console.error('Failed to clear data from localStorage', error);
        toast({
-        title: 'Hata',
-        description: 'Veriler silinirken bir hata oluştu.',
+        title: t('hata'),
+        description: t('veriSilmeHatasi'),
         variant: 'destructive',
       });
     }
-  }, [toast]);
+  }, [toast, t]);
 
   return { isLoaded, apps, addApp, getAppById, addPassword, deleteApp, deleteAllData };
 }

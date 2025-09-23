@@ -11,11 +11,13 @@ import Link from "next/link";
 import { ArrowLeft, KeyRound, Trash2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { DeleteAppAlert } from "./delete-app-alert";
+import { useLanguage } from "@/hooks/use-language";
 
 export function PasswordDetailView({ appId }: { appId: string }) {
   const { isLoaded, getAppById, addPassword, deleteApp } = useAppStore();
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const router = useRouter();
+  const { t } = useLanguage();
   
   // Use a local state to hold the app data to prevent re-renders with undefined app
   const [app, setApp] = useState(() => getAppById(appId));
@@ -56,7 +58,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
             <Button variant="outline" size="icon" className="h-8 w-8" asChild>
                 <Link href="/">
                     <ArrowLeft className="h-4 w-4" />
-                    <span className="sr-only">Geri</span>
+                    <span className="sr-only">{t('geri')}</span>
                 </Link>
             </Button>
             {isLoaded && app ? (
@@ -68,7 +70,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
          {isLoaded && app && (
             <Button variant="destructive" size="sm" onClick={() => setIsAlertOpen(true)}>
                 <Trash2 className="mr-2 h-4 w-4" />
-                Uygulamayı Sil
+                {t('uygulamayiSil')}
             </Button>
          )}
       </div>
@@ -76,9 +78,9 @@ export function PasswordDetailView({ appId }: { appId: string }) {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
-            <CardTitle>Şifre Geçmişi</CardTitle>
+            <CardTitle>{t('sifreGecmisi')}</CardTitle>
             <CardDescription className="pt-2">
-              Bu uygulama için kaydettiğiniz tüm şifreler.
+              {t('sifreGecmisiAciklama')}
             </CardDescription>
           </div>
           {isLoaded && app && <AddPasswordDialog onAddPassword={handleAddPassword} />}
@@ -94,9 +96,9 @@ export function PasswordDetailView({ appId }: { appId: string }) {
           {isLoaded && app && sortedPasswords.length === 0 && (
             <div className="flex flex-col items-center justify-center text-center py-12 border-2 border-dashed rounded-lg">
                 <KeyRound className="h-12 w-12 text-muted-foreground mb-4" />
-                <h3 className="text-xl font-semibold">Henüz Şifre Kaydedilmemiş</h3>
+                <h3 className="text-xl font-semibold">{t('henuzSifreKaydedilmedi')}</h3>
                 <p className="text-muted-foreground mt-2">
-                    Bu uygulama için ilk şifrenizi ekleyerek başlayın.
+                    {t('ilkSifreyiEkleyin')}
                 </p>
                 <div className="mt-4">
                     {app && <AddPasswordDialog onAddPassword={handleAddPassword} />}

@@ -21,6 +21,7 @@ import { PasswordStrengthIndicator } from "./password-strength-indicator";
 import { DatePicker } from "./ui/date-picker";
 import { GeneratePasswordTool } from "./generate-password-tool";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { useLanguage } from "@/hooks/use-language";
 
 interface AddPasswordDialogProps {
   onAddPassword: (value: string, startDate: Date, changeFrequency?: string) => void;
@@ -33,17 +34,17 @@ const passwordSchema = z.object({
 });
 
 const frequencyOptions = [
-    { value: '3-ay', label: '3 Ay' },
-    { value: '6-ay', label: '6 Ay' },
-    { value: '9-ay', label: '9 Ay' },
-    { value: '1-yil', label: '1 Yıl' },
+    { value: '3-ay', label: '3ay' },
+    { value: '6-ay', label: '6ay' },
+    { value: '9-ay', label: '9ay' },
+    { value: '1-yil', label: '1yil' },
 ];
 
 export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
   const [open, setOpen] = useState(false);
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-
+  const { t } = useLanguage();
 
   const {
     handleSubmit,
@@ -53,7 +54,10 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
     formState: { errors },
     reset,
   } = useForm<z.infer<typeof passwordSchema>>({
-    resolver: zodResolver(passwordSchema),
+    resolver: zodResolver(passwordSchema.extend({
+      password: z.string().min(1, t('sifreBosOlamaz')),
+      startDate: z.date({ required_error: t('baslangicTarihiGerekli') }),
+    })),
     defaultValues: {
       password: "",
       startDate: new Date(),
@@ -79,20 +83,20 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
           <Button>
-            <Plus className="mr-2 h-4 w-4" /> Yeni Şifre Ekle
+            <Plus className="mr-2 h-4 w-4" /> {t('yeniSifreEkle')}
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-[480px]">
           <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
             <DialogHeader>
-              <DialogTitle>Yeni Şifre Ekle</DialogTitle>
+              <DialogTitle>{t('yeniSifreEkle')}</DialogTitle>
               <DialogDescription>
-                Yeni şifrenizi ve geçerlilik tarihlerini girin.
+                {t('yeniSifreEkleAciklama')}
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="password">Şifre</Label>
+                <Label htmlFor="password">{t('sifre')}</Label>
                 <div className="relative">
                    {/* Dummy fields to trick password managers */}
                   <input type="text" name="username" style={{ display: 'none' }} />
@@ -116,7 +120,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                     size="icon" 
                     className="absolute inset-y-0 right-0 h-full px-3 text-muted-foreground"
                     onClick={() => setShowPassword(prev => !prev)}
-                    aria-label={showPassword ? "Şifreyi gizle" : "Şifreyi göster"}
+                    aria-label={showPassword ? t('sifreyiGizle') : t('sifreyiGoster')}
                   >
                     {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                   </Button>
@@ -128,7 +132,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
               </div>
 
               <div className="space-y-2">
-                <Label>Başlangıç Tarihi</Label>
+                <Label>{t('baslangicTarihi')}</Label>
                 <Controller
                     name="startDate"
                     control={control}
@@ -139,20 +143,20 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                 {errors.startDate && <p className="text-sm text-destructive">{errors.startDate.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label>Değiştirme Sıklığı (İsteğe Bağlı)</Label>
+                <Label>{t('degistirmeSikligi')}</Label>
                  <Controller
                     name="changeFrequency"
                     control={control}
                     render={({ field }) => (
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <SelectTrigger>
-                                <SelectValue placeholder="Bir sıklık seçin" />
+                                <SelectValue placeholder={t('birSiklikSecin')} />
                             </SelectTrigger>
                             <SelectContent position="popper">
-                                <SelectItem value="none">Belirtilmemiş</SelectItem>
+                                <SelectItem value="none">{t('belirtilmemis')}</SelectItem>
                                 {frequencyOptions.map(option => (
                                     <SelectItem key={option.value} value={option.value}>
-                                        {option.label}
+                                        {t(option.label as any)}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
@@ -164,11 +168,11 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
 
                <Button type="button" variant="default" className="w-full" onClick={() => setIsGeneratorOpen(true)}>
                   <Sparkles className="mr-2 h-4 w-4" />
-                  Benim İçin Güvenli Şifre Oluştur
+                  {t('guvenliSifreOlustur')}
                </Button>
             </div>
             <DialogFooter>
-              <Button type="submit">Kaydet</Button>
+              <Button type="submit">{t('kaydet')}</Button>
             </DialogFooter>
           </form>
         </DialogContent>

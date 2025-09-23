@@ -21,6 +21,7 @@ import { generateSecurePasswordAction } from "@/ai/actions";
 import { Copy, Sparkles, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "./ui/skeleton";
+import { useLanguage } from "@/hooks/use-language";
 
 interface GeneratePasswordToolProps {
     open: boolean;
@@ -41,6 +42,7 @@ export function GeneratePasswordTool({ open, onOpenChange, onPasswordGenerated }
   const [isLoading, setIsLoading] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const form = useForm<GeneratorFormValues>({
     resolver: zodResolver(generatorSchema),
@@ -61,8 +63,8 @@ export function GeneratePasswordTool({ open, onOpenChange, onPasswordGenerated }
       setGeneratedPassword(result.password);
     } catch (error) {
       toast({
-        title: "Hata",
-        description: "Şifre oluşturulurken bir hata oluştu.",
+        title: t('hata'),
+        description: t('sifreOlusturmaHatasi'),
         variant: "destructive",
       });
     } finally {
@@ -73,7 +75,7 @@ export function GeneratePasswordTool({ open, onOpenChange, onPasswordGenerated }
   const handleCopy = () => {
     navigator.clipboard.writeText(generatedPassword);
     setIsCopied(true);
-    toast({ title: "Şifre kopyalandı!" });
+    toast({ title: t('sifreKopyalandi') });
     setTimeout(() => setIsCopied(false), 2000);
   };
   
@@ -87,16 +89,16 @@ export function GeneratePasswordTool({ open, onOpenChange, onPasswordGenerated }
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Güvenli Şifre Oluşturucu</DialogTitle>
+          <DialogTitle>{t('guvenliSifreOlusturucu')}</DialogTitle>
           <DialogDescription>
-            Hatırlaması kolay ve güçlü şifreler oluşturun.
+            {t('kolayGucluSifreler')}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={form.handleSubmit(handleGenerate)} className="space-y-6">
           <div className="space-y-2">
             <div className="flex justify-between items-center">
-                <Label htmlFor="length">Uzunluk</Label>
-                <span className="text-sm font-medium">{lengthValue} karakter</span>
+                <Label htmlFor="length">{t('uzunluk')}</Label>
+                <span className="text-sm font-medium">{lengthValue} {t('karakter')}</span>
             </div>
             <Slider
               id="length"
@@ -109,7 +111,7 @@ export function GeneratePasswordTool({ open, onOpenChange, onPasswordGenerated }
           </div>
 
           <div className="space-y-2">
-            <Label>Karmaşıklık</Label>
+            <Label>{t('karmasiklik')}</Label>
             <RadioGroup
               defaultValue="high"
               className="flex gap-4"
@@ -117,37 +119,37 @@ export function GeneratePasswordTool({ open, onOpenChange, onPasswordGenerated }
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="low" id="low" />
-                <Label htmlFor="low">Düşük</Label>
+                <Label htmlFor="low">{t('dusuk')}</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="moderate" id="moderate" />
-                <Label htmlFor="moderate">Orta</Label>
+                <Label htmlFor="moderate">{t('orta')}</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="high" id="high" />
-                <Label htmlFor="high">Yüksek</Label>
+                <Label htmlFor="high">{t('yuksek')}</Label>
               </div>
             </RadioGroup>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="hints">İpuçları (İsteğe Bağlı)</Label>
+            <Label htmlFor="hints">{t('ipuclari')}</Label>
             <Input
               id="hints"
-              placeholder="Örn: favori hayvan, önemli tarih"
+              placeholder={t('ipucuPlaceholder')}
               {...form.register("hints")}
             />
           </div>
 
           <Button type="submit" className="w-full" disabled={isLoading}>
             <Sparkles className="mr-2 h-4 w-4" />
-            {isLoading ? "Oluşturuluyor..." : "Oluştur"}
+            {isLoading ? t('olusturuluyor') : t('olustur')}
           </Button>
         </form>
         
         {(isLoading || generatedPassword) && (
             <div className="mt-4 space-y-2">
-                <Label>Oluşturulan Şifre</Label>
+                <Label>{t('olusturulanSifre')}</Label>
                 {isLoading && <Skeleton className="h-10 w-full" />}
                 {generatedPassword && !isLoading && (
                     <div className="flex items-center gap-2">
@@ -161,9 +163,9 @@ export function GeneratePasswordTool({ open, onOpenChange, onPasswordGenerated }
         )}
 
         <DialogFooter className="mt-4">
-            <Button variant="secondary" onClick={() => onOpenChange(false)}>İptal</Button>
+            <Button variant="secondary" onClick={() => onOpenChange(false)}>{t('iptal')}</Button>
             <Button onClick={handleUsePassword} disabled={!generatedPassword || isLoading}>
-                Bu Şifreyi Kullan
+                {t('buSifreyiKullan')}
             </Button>
         </DialogFooter>
       </DialogContent>
