@@ -72,17 +72,17 @@ export function PasswordListItem({ password }: PasswordListItemProps) {
       isCurrent && 'bg-primary/5 border-primary/20'
     )}>
       <div className="flex-1 space-y-2">
-        <div className="flex items-center gap-2">
-            <p className="font-mono text-lg">
+        <div className="flex items-center gap-2 flex-wrap">
+            <p className="font-mono text-lg break-all">
             {isVisible ? password.value : "•".repeat(12)}
             </p>
             {isCurrent && (
-                <span className="text-xs font-semibold text-primary-foreground bg-primary px-2 py-0.5 rounded-full">
+                <span className="text-xs font-semibold text-primary-foreground bg-primary px-2 py-0.5 rounded-full shrink-0">
                     {t('guncel')}
                 </span>
             )}
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-x-4 gap-y-1 text-sm">
           <p className="text-muted-foreground">
             {t('kullanim')}: {formattedStartDate} - {formattedEndDate}
           </p>
@@ -94,7 +94,7 @@ export function PasswordListItem({ password }: PasswordListItemProps) {
           )}
         </div>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 self-end sm:self-center">
         <Button variant="ghost" size="icon" onClick={() => setIsVisible(!isVisible)} aria-label={isVisible ? t('sifreyiGizle') : t('sifreyiGoster')}>
           {isVisible ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
         </Button>
