@@ -56,7 +56,7 @@ export function PasswordStrengthIndicator({ password = "" }: PasswordStrengthInd
   return (
     <div className="space-y-2 mt-2">
       <Progress value={value} className="h-2 [&>div]:bg-primary" />
-      <div className="text-sm text-muted-foreground h-4">
+      <div className="text-sm text-muted-foreground min-h-[1rem]">
         {loading && <Skeleton className="h-4 w-1/2" />}
         {!loading && (
           <p>
