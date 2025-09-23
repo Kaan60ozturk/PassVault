@@ -162,7 +162,7 @@ export function GeneratePasswordTool({ open, onOpenChange, onPasswordGenerated }
             </div>
         )}
 
-        <DialogFooter className="mt-4">
+        <DialogFooter className="mt-4 sm:flex-row sm:justify-end sm:space-x-2">
             <Button variant="secondary" onClick={() => onOpenChange(false)}>{t('iptal')}</Button>
             <Button onClick={handleUsePassword} disabled={!generatedPassword || isLoading}>
                 {t('buSifreyiKullan')}
