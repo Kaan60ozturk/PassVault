@@ -19,21 +19,15 @@ export function PasswordDetailView({ appId }: { appId: string }) {
   const router = useRouter();
   const { t } = useLanguage();
   
-  // Use a local state to hold the app data to prevent re-renders with undefined app
-  const [app, setApp] = useState(() => getAppById(appId));
+  const app = getAppById(appId);
 
   useEffect(() => {
-    if (isLoaded) {
-      const currentApp = getAppById(appId);
-      if (!currentApp) {
-        // If app is deleted (e.g. from another tab), push home.
-        // Or if the app never existed, show notFound after a brief moment.
-        const timer = setTimeout(() => notFound(), 200);
-        return () => clearTimeout(timer);
-      }
-      setApp(currentApp);
+    if (isLoaded && !app) {
+      // If app is deleted (e.g. from another tab), or never existed, show notFound.
+      const timer = setTimeout(() => notFound(), 200);
+      return () => clearTimeout(timer);
     }
-  }, [isLoaded, appId, getAppById, app]);
+  }, [isLoaded, app]);
 
 
   const handleDeleteApp = () => {
