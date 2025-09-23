@@ -13,12 +13,12 @@ import {
   CardFooter
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AppWindow, FolderKey } from "lucide-react";
+import { AppWindow, FolderKey, SearchX } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { useLanguage } from "@/hooks/use-language";
 
 export function PasswordVault() {
-  const { isLoaded, apps, addApp } = useAppStore();
+  const { isLoaded, filteredApps, addApp } = useAppStore();
   const { t } = useLanguage();
 
   const Icon = ({ name, ...props }: { name: string } & icons.LucideProps) => {
@@ -44,7 +44,7 @@ export function PasswordVault() {
         </div>
       )}
 
-      {isLoaded && apps.length === 0 && (
+      {isLoaded && filteredApps.length === 0 && (
         <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm mt-10">
           <div className="flex flex-col items-center gap-2 text-center py-20">
             <FolderKey className="h-16 w-16 text-muted-foreground" />
@@ -60,10 +60,10 @@ export function PasswordVault() {
           </div>
         </div>
       )}
-
-      {isLoaded && apps.length > 0 && (
+      
+      {isLoaded && filteredApps.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {apps.map((app) => (
+          {filteredApps.map((app) => (
             <Link href={`/uygulamalar/${app.id}`} key={app.id}>
               <Card className="hover:shadow-lg hover:border-primary transition-all duration-200 h-full flex flex-col">
                 <CardHeader>
