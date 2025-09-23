@@ -94,11 +94,14 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
                 <SelectTrigger id="category" className="col-span-2">
                   <SelectValue placeholder="Bir kategori seçin" />
                 </SelectTrigger>
-                <SelectContent position="popper">
+                <SelectContent position="popper" side="bottom">
                   {categories.map((category) => (
-                    <SelectItem key={category} value={category}>{category}</SelectItem>
+                    <SelectItem key={category} value={category}>
+                      {category}
+                    </SelectItem>
                   ))}
                 </SelectContent>
+
               </Select>
             </div>
           </div>
