@@ -1,0 +1,99 @@
+"use client";
+
+import { useState, useEffect, useCallback } from 'react';
+import type { Application, PasswordEntry } from '@/lib/types';
+import { useToast } from './use-toast';
+
+const STORE_KEY = 'sifre-sandigi-data';
+
+export function useAppStore() {
+  const [apps, setApps] = useState<Application[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    try {
+      const item = window.localStorage.getItem(STORE_KEY);
+      if (item) {
+        setApps(JSON.parse(item));
+      }
+    } catch (error) {
+      console.error('Failed to load data from localStorage', error);
+      toast({
+        title: 'Veri Yüklenemedi',
+        description: 'Kaydedilmiş şifreleriniz yüklenirken bir hata oluştu.',
+        variant: 'destructive',
+      });
+    }
+    setIsLoaded(true);
+  }, [toast]);
+
+  useEffect(() => {
+    if (isLoaded) {
+      try {
+        window.localStorage.setItem(STORE_KEY, JSON.stringify(apps));
+      } catch (error) {
+        console.error('Failed to save data to localStorage', error);
+        toast({
+          title: 'Veri Kaydedilemedi',
+          description: 'Değişiklikleriniz kaydedilirken bir hata oluştu.',
+          variant: 'destructive',
+        });
+      }
+    }
+  }, [apps, isLoaded, toast]);
+
+  const addApp = useCallback((name: string) => {
+    if (!name.trim()) {
+      toast({ title: "Hata", description: "Uygulama adı boş olamaz.", variant: 'destructive'});
+      return;
+    }
+    if (apps.some(app => app.name.toLowerCase() === name.trim().toLowerCase())) {
+      toast({ title: "Hata", description: "Bu uygulama zaten mevcut.", variant: 'destructive'});
+      return;
+    }
+    const newApp: Application = {
+      id: crypto.randomUUID(),
+      name: name.trim(),
+      passwords: [],
+    };
+    setApps(prevApps => [...prevApps, newApp]);
+    toast({ title: "Başarılı", description: `${name.trim()} uygulaması eklendi.`});
+  }, [apps, toast]);
+
+  const getAppById = useCallback((id: string) => {
+    return apps.find(app => app.id === id);
+  }, [apps]);
+
+  const addPassword = useCallback((appId: string, passwordValue: string, startDate: Date) => {
+    setApps(prevApps => {
+      return prevApps.map(app => {
+        if (app.id === appId) {
+          const sortedPasswords = [...app.passwords].sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
+          const currentPassword = sortedPasswords.find(p => p.endDate === null);
+          
+          const updatedPasswords = [...app.passwords];
+          if (currentPassword) {
+            const currentPasswordIndex = updatedPasswords.findIndex(p => p.id === currentPassword.id);
+            if(currentPasswordIndex !== -1) {
+              updatedPasswords[currentPasswordIndex] = { ...updatedPasswords[currentPasswordIndex], endDate: startDate.toISOString() };
+            }
+          }
+
+          const newPassword: PasswordEntry = {
+            id: crypto.randomUUID(),
+            value: passwordValue,
+            startDate: startDate.toISOString(),
+            endDate: null,
+          };
+          
+          return { ...app, passwords: [...updatedPasswords, newPassword] };
+        }
+        return app;
+      });
+    });
+    toast({ title: "Başarılı", description: "Yeni şifre eklendi." });
+  }, [toast]);
+
+  return { isLoaded, apps, addApp, getAppById, addPassword };
+}

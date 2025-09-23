@@ -1,0 +1,76 @@
+"use client";
+
+import Link from "next/link";
+import { FolderKey } from "lucide-react";
+import { useAppStore } from "@/hooks/use-app-store";
+import { AddAppDialog } from "@/components/add-app-dialog";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+
+export function PasswordVault() {
+  const { isLoaded, apps, addApp } = useAppStore();
+
+  return (
+    <div className="container mx-auto">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-3xl font-bold tracking-tight">Uygulamalarım</h2>
+        <AddAppDialog onAddApp={addApp} />
+      </div>
+
+      {!isLoaded && (
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {[...Array(4)].map((_, i) => (
+            <Skeleton key={i} className="h-36 w-full" />
+          ))}
+        </div>
+      )}
+
+      {isLoaded && apps.length === 0 && (
+        <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm mt-10">
+          <div className="flex flex-col items-center gap-2 text-center py-20">
+            <FolderKey className="h-16 w-16 text-muted-foreground" />
+            <h3 className="text-2xl font-bold tracking-tight">
+              Henüz uygulama eklemediniz
+            </h3>
+            <p className="text-sm text-muted-foreground max-w-sm">
+              Başlamak için şifrelerini kaydetmek istediğiniz bir uygulama ekleyin.
+            </p>
+            <div className="mt-6">
+              <AddAppDialog onAddApp={addApp} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isLoaded && apps.length > 0 && (
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {apps.map((app) => (
+            <Link href={`/uygulamalar/${app.id}`} key={app.id}>
+              <Card className="hover:shadow-lg hover:border-primary transition-all duration-200 h-full">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-lg font-medium">
+                    {app.name}
+                  </CardTitle>
+                  <FolderKey className="h-6 w-6 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <CardDescription>
+                    {app.passwords.length > 0
+                      ? `${app.passwords.length} şifre kayıtlı`
+                      : "Henüz şifre yok"}
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

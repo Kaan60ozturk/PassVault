@@ -1,0 +1,12 @@
+export type PasswordEntry = {
+  id: string;
+  value: string;
+  startDate: string; // ISO string
+  endDate: string | null; // ISO string or null
+};
+
+export type Application = {
+  id: string;
+  name: string;
+  passwords: PasswordEntry[];
+};

@@ -1,0 +1,82 @@
+"use client";
+
+import { useAppStore } from "@/hooks/use-app-store";
+import { AddPasswordDialog } from "@/components/add-password-dialog";
+import { PasswordListItem } from "@/components/password-list-item";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { notFound, useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft, KeyRound } from "lucide-react";
+import { Button } from "./ui/button";
+
+export function PasswordDetailView({ appId }: { appId: string }) {
+  const { isLoaded, getAppById, addPassword } = useAppStore();
+  const app = getAppById(appId);
+  const router = useRouter();
+
+  if (isLoaded && !app) {
+    notFound();
+  }
+
+  const sortedPasswords = app?.passwords.sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime()) || [];
+
+  return (
+    <div className="container mx-auto">
+      <div className="flex items-center gap-4 mb-6">
+        <Button variant="outline" size="icon" className="h-8 w-8" asChild>
+            <Link href="/">
+                <ArrowLeft className="h-4 w-4" />
+                <span className="sr-only">Geri</span>
+            </Link>
+        </Button>
+        {isLoaded && app ? (
+            <h2 className="text-3xl font-bold tracking-tight">{app.name}</h2>
+        ) : (
+            <Skeleton className="h-9 w-48" />
+        )}
+      </div>
+
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+          <div>
+            <CardTitle>Şifre Geçmişi</CardTitle>
+            <CardDescription>
+              Bu uygulama için kaydettiğiniz tüm şifreler.
+            </CardDescription>
+          </div>
+          {isLoaded && app && <AddPasswordDialog onAddPassword={(value, date) => addPassword(app.id, value, date)} />}
+        </CardHeader>
+        <CardContent>
+          {!isLoaded && (
+            <div className="space-y-4">
+              <Skeleton className="h-16 w-full" />
+              <Skeleton className="h-16 w-full" />
+            </div>
+          )}
+
+          {isLoaded && sortedPasswords.length === 0 && (
+            <div className="flex flex-col items-center justify-center text-center py-12 border-2 border-dashed rounded-lg">
+                <KeyRound className="h-12 w-12 text-muted-foreground mb-4" />
+                <h3 className="text-xl font-semibold">Henüz Şifre Kaydedilmemiş</h3>
+                <p className="text-muted-foreground mt-2">
+                    Bu uygulama için ilk şifrenizi ekleyerek başlayın.
+                </p>
+                <div className="mt-4">
+                    {app && <AddPasswordDialog onAddPassword={(value, date) => addPassword(app.id, value, date)} />}
+                </div>
+            </div>
+          )}
+
+          {isLoaded && sortedPasswords.length > 0 && (
+            <div className="space-y-4">
+              {sortedPasswords.map((password) => (
+                <PasswordListItem key={password.id} password={password} />
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
