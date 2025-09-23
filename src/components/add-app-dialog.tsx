@@ -21,6 +21,7 @@ import {
 } from "./ui/select";
 import { DialogTrigger } from "./ui/dialog";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 interface AddAppDialogProps {
   onAddApp: (name: string, category: string) => void;
@@ -71,7 +72,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
           </span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className={cn("sm:max-w-lg", "overflow-visible")}>
         <form onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle className="text-center">Yeni Uygulama Ekle</DialogTitle>
