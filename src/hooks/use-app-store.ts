@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import type { Application, PasswordEntry } from '@/lib/types';
 import { useToast } from './use-toast';
 import { getIconForAppName } from '@/lib/icon-map';
+import { addMonths, addYears } from 'date-fns';
 
 const STORE_KEY = 'sifre-sandigi-data';
 
@@ -72,7 +73,7 @@ export function useAppStore() {
     return apps.find(app => app.id === id);
   }, [apps]);
 
-  const addPassword = useCallback((appId: string, passwordValue: string, startDate: Date, expiryDate?: Date) => {
+  const addPassword = useCallback((appId: string, passwordValue: string, startDate: Date, changeFrequency?: string) => {
     setApps(prevApps => {
       return prevApps.map(app => {
         if (app.id === appId) {
@@ -84,6 +85,17 @@ export function useAppStore() {
             const currentPasswordIndex = updatedPasswords.findIndex(p => p.id === currentPassword.id);
             if(currentPasswordIndex !== -1) {
               updatedPasswords[currentPasswordIndex] = { ...updatedPasswords[currentPasswordIndex], endDate: startDate.toISOString() };
+            }
+          }
+
+          let expiryDate: Date | null = null;
+          if (changeFrequency) {
+            const [value, unit] = changeFrequency.split('-');
+            const amount = parseInt(value);
+            if (unit === 'ay') {
+              expiryDate = addMonths(startDate, amount);
+            } else if (unit === 'yil') {
+              expiryDate = addYears(startDate, amount);
             }
           }
 

@@ -20,16 +20,24 @@ import { Eye, EyeOff, Plus, Sparkles } from "lucide-react";
 import { PasswordStrengthIndicator } from "./password-strength-indicator";
 import { DatePicker } from "./ui/date-picker";
 import { GeneratePasswordTool } from "./generate-password-tool";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
 interface AddPasswordDialogProps {
-  onAddPassword: (value: string, startDate: Date, expiryDate?: Date) => void;
+  onAddPassword: (value: string, startDate: Date, changeFrequency?: string) => void;
 }
 
 const passwordSchema = z.object({
   password: z.string().min(1, "Şifre boş olamaz."),
   startDate: z.date({ required_error: "Başlangıç tarihi gereklidir." }),
-  expiryDate: z.date().optional(),
+  changeFrequency: z.string().optional(),
 });
+
+const frequencyOptions = [
+    { value: '3-ay', label: '3 Ay' },
+    { value: '6-ay', label: '6 Ay' },
+    { value: '9-ay', label: '9 Ay' },
+    { value: '1-yil', label: '1 Yıl' },
+];
 
 export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
   const [open, setOpen] = useState(false);
@@ -55,7 +63,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
   const passwordValue = watch("password");
 
   const onSubmit = (data: z.infer<typeof passwordSchema>) => {
-    onAddPassword(data.password, data.startDate, data.expiryDate);
+    onAddPassword(data.password, data.startDate, data.changeFrequency);
     reset();
     setShowPassword(false);
     setOpen(false);
@@ -131,15 +139,27 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                 {errors.startDate && <p className="text-sm text-destructive">{errors.startDate.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label>Son Kullanma Tarihi (İsteğe Bağlı)</Label>
-                <Controller
-                    name="expiryDate"
+                <Label>Değiştirme Sıklığı (İsteğe Bağlı)</Label>
+                 <Controller
+                    name="changeFrequency"
                     control={control}
                     render={({ field }) => (
-                        <DatePicker date={field.value} setDate={field.onChange} className="w-full"/>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Bir sıklık seçin" />
+                            </SelectTrigger>
+                            <SelectContent position="popper">
+                                <SelectItem value="none">Belirtilmemiş</SelectItem>
+                                {frequencyOptions.map(option => (
+                                    <SelectItem key={option.value} value={option.value}>
+                                        {option.label}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     )}
                 />
-                {errors.expiryDate && <p className="text-sm text-destructive">{errors.expiryDate.message}</p>}
+                {errors.changeFrequency && <p className="text-sm text-destructive">{errors.changeFrequency.message}</p>}
               </div>
 
                <Button type="button" variant="default" className="w-full" onClick={() => setIsGeneratorOpen(true)}>
