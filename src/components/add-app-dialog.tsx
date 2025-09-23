@@ -71,9 +71,6 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
         <form onSubmit={handleSubmit}>
           <DialogHeader className="text-center">
             <DialogTitle>Yeni Uygulama Ekle</DialogTitle>
-            <DialogDescription>
-              Şifrelerini kaydetmek istediğiniz uygulamanın adını ve kategorisini girin.
-            </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col items-center gap-4 py-4">
             <div className="grid w-full max-w-sm items-center gap-1.5">
