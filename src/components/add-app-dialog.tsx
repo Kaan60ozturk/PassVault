@@ -8,7 +8,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
+import { DialogTrigger } from "./ui/dialog";
 
 interface AddAppDialogProps {
   onAddApp: (name: string, category: string) => void;
@@ -69,23 +69,24 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
       <DialogContent className="sm:max-w-lg">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle className="text-center">         Yeni Uygulama Ekle</DialogTitle>
+            <DialogTitle className="text-center">Yeni Uygulama Ekle</DialogTitle>
           </DialogHeader>
-          <div className="flex flex-col items-center gap-4 py-4">
-            <div className="grid w-full max-w-sm items-center gap-1.5">
-              <Label htmlFor="name">Uygulama Adı</Label>
+          <div className="grid gap-y-4 py-4">
+            <div className="grid grid-cols-3 items-center gap-4">
+              <Label htmlFor="name" className="text-right">Uygulama Adı</Label>
               <Input
                 id="name"
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
                 placeholder="Örn: Instagram"
                 required
+                className="col-span-2"
               />
             </div>
-            <div className="grid w-full max-w-sm items-center gap-1.5">
-              <Label htmlFor="category">Kategori</Label>
+            <div className="grid grid-cols-3 items-center gap-4">
+              <Label htmlFor="category" className="text-right">Kategori</Label>
               <Select onValueChange={setAppCategory} value={appCategory} required>
-                <SelectTrigger id="category">
+                <SelectTrigger id="category" className="col-span-2">
                   <SelectValue placeholder="Bir kategori seçin" />
                 </SelectTrigger>
                 <SelectContent position="popper">
