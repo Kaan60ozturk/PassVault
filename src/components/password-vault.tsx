@@ -10,9 +10,11 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AppWindow, FolderKey } from "lucide-react";
+import { Badge } from "./ui/badge";
 
 export function PasswordVault() {
   const { isLoaded, apps, addApp } = useAppStore();
@@ -35,7 +37,7 @@ export function PasswordVault() {
       {!isLoaded && (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {[...Array(4)].map((_, i) => (
-            <Skeleton key={i} className="h-36 w-full" />
+            <Skeleton key={i} className="h-44 w-full" />
           ))}
         </div>
       )}
@@ -62,7 +64,7 @@ export function PasswordVault() {
           {apps.map((app) => (
             <Link href={`/uygulamalar/${app.id}`} key={app.id}>
               <Card className="hover:shadow-lg hover:border-primary transition-all duration-200 h-full flex flex-col">
-                <CardHeader className="flex-grow">
+                <CardHeader>
                     <div className="flex items-start justify-between">
                         <CardTitle className="text-lg font-medium">
                             {app.name}
@@ -70,13 +72,18 @@ export function PasswordVault() {
                         <Icon name={app.icon} className="h-6 w-6 text-muted-foreground" />
                     </div>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex-grow">
                   <CardDescription>
                     {app.passwords.length > 0
                       ? `${app.passwords.length} şifre kayıtlı`
                       : "Henüz şifre yok"}
                   </CardDescription>
                 </CardContent>
+                {app.category && (
+                    <CardFooter>
+                        <Badge variant="secondary">{app.category}</Badge>
+                    </CardFooter>
+                )}
               </Card>
             </Link>
           ))}

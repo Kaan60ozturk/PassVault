@@ -44,7 +44,7 @@ export function useAppStore() {
     }
   }, [apps, isLoaded, toast]);
 
-  const addApp = useCallback((name: string) => {
+  const addApp = useCallback((name: string, category: string) => {
     if (!name.trim()) {
       toast({ title: "Hata", description: "Uygulama adı boş olamaz.", variant: 'destructive'});
       return;
@@ -56,6 +56,7 @@ export function useAppStore() {
     const newApp: Application = {
       id: crypto.randomUUID(),
       name: name.trim(),
+      category: category.trim(),
       passwords: [],
       icon: getIconForAppName(name.trim()),
     };
@@ -99,6 +100,7 @@ export function useAppStore() {
 
   const deleteApp = useCallback((appId: string) => {
     setApps(prevApps => prevApps.filter(app => app.id !== appId));
+    router.push("/");
     toast({ title: "Silindi", description: "Uygulama başarıyla silindi." });
   }, [toast]);
 

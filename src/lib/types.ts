@@ -8,6 +8,7 @@ export type PasswordEntry = {
 export type Application = {
   id: string;
   name: string;
+  category?: string;
   passwords: PasswordEntry[];
   icon: string; // Lucide icon name
 };

@@ -16,17 +16,19 @@ import { Label } from "@/components/ui/label";
 import { PlusCircle } from "lucide-react";
 
 interface AddAppDialogProps {
-  onAddApp: (name: string) => void;
+  onAddApp: (name: string, category: string) => void;
 }
 
 export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
   const [open, setOpen] = useState(false);
   const [appName, setAppName] = useState("");
+  const [appCategory, setAppCategory] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onAddApp(appName);
+    onAddApp(appName, appCategory);
     setAppName("");
+    setAppCategory("");
     setOpen(false);
   };
 
@@ -45,21 +47,29 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
           <DialogHeader>
             <DialogTitle>Yeni Uygulama Ekle</DialogTitle>
             <DialogDescription>
-              Şifrelerini kaydetmek istediğiniz uygulamanın adını girin.
+              Şifrelerini kaydetmek istediğiniz uygulamanın adını ve kategorisini girin.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid grid-cols-4 items-center gap-4 py-4">
-            <Label htmlFor="name" className="whitespace-nowrap">
-              Uygulama Adı:
-            </Label>
-            <Input
-              id="name"
-              value={appName}
-              onChange={(e) => setAppName(e.target.value)}
-              placeholder="Örn: Instagram"
-              required
-              className="col-span-3"
-            />
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Uygulama Adı</Label>
+              <Input
+                id="name"
+                value={appName}
+                onChange={(e) => setAppName(e.target.value)}
+                placeholder="Örn: Instagram"
+                required
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="category">Uygulama Kategorisi</Label>
+              <Input
+                id="category"
+                value={appCategory}
+                onChange={(e) => setAppCategory(e.target.value)}
+                placeholder="Örn: Sosyal Medya"
+              />
+            </div>
           </div>
           <DialogFooter>
             <Button type="submit">Kaydet</Button>
