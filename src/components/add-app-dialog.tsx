@@ -63,7 +63,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
           </span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[480px]">
+      <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle>Yeni Uygulama Ekle</DialogTitle>
@@ -71,21 +71,22 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
               Şifrelerini kaydetmek istediğiniz uygulamanın adını ve kategorisini girin.
             </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4 py-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">Uygulama Adı</Label>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="name" className="text-right">Uygulama Adı</Label>
               <Input
                 id="name"
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
                 placeholder="Örn: Instagram"
                 required
+                className="col-span-3"
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="category">Uygulama Kategorisi</Label>
-              <Select onValueChange={setAppCategory} value={appCategory}>
-                <SelectTrigger id="category">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="category" className="text-right">Kategori</Label>
+              <Select onValueChange={setAppCategory} value={appCategory} >
+                <SelectTrigger id="category" className="col-span-3">
                   <SelectValue placeholder="Bir kategori seçin" />
                 </SelectTrigger>
                 <SelectContent>
