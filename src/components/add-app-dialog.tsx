@@ -72,7 +72,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-[auto_1fr] items-center gap-4">
+            <div className="grid grid-cols-[1fr_2fr] items-center gap-4">
               <Label htmlFor="name" className="text-right whitespace-nowrap">Uygulama Adı</Label>
               <Input
                 id="name"
@@ -80,15 +80,16 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
                 onChange={(e) => setAppName(e.target.value)}
                 placeholder="Örn: Instagram"
                 required
+                className="col-span-1"
               />
             </div>
-            <div className="grid grid-cols-[auto_1fr] items-center gap-4">
+            <div className="grid grid-cols-[1fr_2fr] items-center gap-4">
               <Label htmlFor="category" className="text-right whitespace-nowrap">Kategori</Label>
               <Select onValueChange={setAppCategory} value={appCategory} >
-                <SelectTrigger id="category">
+                <SelectTrigger id="category" className="col-span-1">
                   <SelectValue placeholder="Bir kategori seçin" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent position="popper">
                   {categories.map((category) => (
                     <SelectItem key={category} value={category}>{category}</SelectItem>
                   ))}
