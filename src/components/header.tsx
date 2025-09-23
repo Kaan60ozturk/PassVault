@@ -1,5 +1,6 @@
 import { KeyRound } from "lucide-react";
 import Link from "next/link";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Header() {
   return (
@@ -11,6 +12,9 @@ export function Header() {
         <KeyRound className="h-6 w-6 text-primary" />
         <h1 className="text-xl font-bold">Şifre Sandığı</h1>
       </Link>
+      <div className="ml-auto">
+        <ThemeToggle />
+      </div>
     </header>
   );
 }
