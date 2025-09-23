@@ -49,7 +49,8 @@ export function PasswordDetailView({ appId }: { appId: string }) {
     }
   }
 
-  const sortedPasswords = app?.passwords.sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime()) || [];
+  const sortedPasswords = app?.passwords ? [...app.passwords].sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime()) : [];
+
 
   return (
     <div className="container mx-auto">
