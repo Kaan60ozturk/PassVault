@@ -45,7 +45,7 @@ export function useAppStore() {
   }, [apps, isLoaded, toast]);
 
   const addApp = useCallback((name: string, category: string) => {
-    if (!appName.trim() || !appCategory) {
+    if (!name.trim() || !category) {
       toast({
         title: "Eksik Bilgi",
         description: "Lütfen tüm alanları doldurun.",
