@@ -18,8 +18,10 @@ import { Badge } from "./ui/badge";
 import { useLanguage } from "@/hooks/use-language";
 
 export function PasswordVault() {
-  const { isLoaded, apps, addApp } = useAppStore();
+  const { isLoaded, apps } = useAppStore();
   const { t } = useLanguage();
+
+  const addApp = useAppStore((state) => state.addApp);
 
   const Icon = ({ name, ...props }: { name: string } & icons.LucideProps) => {
     const LucideIcon = icons[name as keyof typeof icons] as icons.LucideIcon;
@@ -34,12 +36,12 @@ export function PasswordVault() {
   return (
     <div className="container mx-auto">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-3xl font-bold tracking-tight">{t('uygulamalarim')}</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t('uygulamalarim')}</h2>
         {hasApps && <AddAppDialog onAddApp={addApp} />}
       </div>
 
       {!isLoaded && (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {[...Array(4)].map((_, i) => (
             <Skeleton key={i} className="h-44 w-full" />
           ))}
@@ -48,9 +50,9 @@ export function PasswordVault() {
 
       {isLoaded && !hasApps && (
         <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm mt-10">
-          <div className="flex flex-col items-center gap-2 text-center py-20">
+          <div className="flex flex-col items-center gap-2 text-center py-16 px-4">
             <FolderKey className="h-16 w-16 text-muted-foreground" />
-            <h3 className="text-2xl font-bold tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
               {t('henuzUygulamaEklenmedi')}
             </h3>
             <p className="text-sm text-muted-foreground max-w-sm">
@@ -63,8 +65,8 @@ export function PasswordVault() {
         </div>
       )}
       
-      {isLoaded && apps.length > 0 && (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {isLoaded && hasApps && (
+        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {apps.map((app) => (
             <Link href={`/uygulamalar/${app.id}`} key={app.id}>
               <Card className="hover:shadow-lg hover:border-primary transition-all duration-200 h-full flex flex-col">

@@ -75,31 +75,30 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
           </span>
         </Button>
       </DialogTrigger>
-      <DialogContent className={cn("sm:max-w-lg", "overflow-visible")}>
+      <DialogContent className="sm:max-w-lg overflow-visible">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle className="text-center">{t('yeniUygulamaEkleHeader')}</DialogTitle>
+            <DialogTitle className="text-center text-2xl">{t('yeniUygulamaEkleHeader')}</DialogTitle>
           </DialogHeader>
-          <div className="grid gap-y-4 py-4">
-            <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="name" className="text-right">{t('uygulamaAdi')}</Label>
+          <div className="grid gap-y-6 py-6">
+            <div className="grid gap-2">
+              <Label htmlFor="name">{t('uygulamaAdi')}</Label>
               <Input
                 id="name"
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
                 placeholder={t('uygulamaAdiPlaceholder')}
-                className="col-span-2"
               />
             </div>
-            <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="category" className="text-right">{t('kategori')}</Label>
+            <div className="grid gap-2">
+              <Label htmlFor="category">{t('kategori')}</Label>
               <Select onValueChange={setAppCategory} value={appCategory} >
-                <SelectTrigger id="category" className="col-span-2">
+                <SelectTrigger id="category">
                   <SelectValue placeholder={t('kategoriSecin')} />
                 </SelectTrigger>
-                <SelectContent position="popper" side="bottom" align="start" className="max-h-60">
+                <SelectContent position="popper" side="bottom" sideOffset={4} className="max-h-60 w-[--radix-select-trigger-width]">
                   {categories.map((category) => (
-                    <SelectItem key={category} value={category}>
+                    <SelectItem key={category} value={t(category as any)}>
                       {t(category as any)}
                     </SelectItem>
                   ))}

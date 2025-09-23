@@ -86,7 +86,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
             <Plus className="mr-2 h-4 w-4" /> {t('yeniSifreEkle')}
           </Button>
         </DialogTrigger>
-        <DialogContent className="sm:max-w-[480px]">
+        <DialogContent className="sm:max-w-md">
           <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
             <DialogHeader>
               <DialogTitle>{t('yeniSifreEkle')}</DialogTitle>
@@ -94,8 +94,8 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                 {t('yeniSifreEkleAciklama')}
               </DialogDescription>
             </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="space-y-2">
+            <div className="grid gap-6 py-6">
+              <div className="grid gap-2">
                 <Label htmlFor="password">{t('sifre')}</Label>
                 <div className="relative">
                    {/* Dummy fields to trick password managers */}
@@ -126,12 +126,12 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                   </Button>
                 </div>
                 {errors.password && <p className="text-sm text-destructive">{errors.password.message}</p>}
-                <div className="min-h-[2.5rem]">
+                <div className="mt-1 min-h-[2.5rem]">
                   <PasswordStrengthIndicator password={passwordValue} />
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="grid gap-2">
                 <Label>{t('baslangicTarihi')}</Label>
                 <Controller
                     name="startDate"
@@ -142,7 +142,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                 />
                 {errors.startDate && <p className="text-sm text-destructive">{errors.startDate.message}</p>}
               </div>
-              <div className="space-y-2">
+              <div className="grid gap-2">
                 <Label>{t('degistirmeSikligi')}</Label>
                  <Controller
                     name="changeFrequency"

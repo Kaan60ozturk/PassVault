@@ -53,22 +53,22 @@ export function PasswordDetailView({ appId }: { appId: string }) {
 
   return (
     <div className="container mx-auto">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
         <div className="flex items-center gap-4">
-            <Button variant="outline" size="icon" className="h-8 w-8" asChild>
+            <Button variant="outline" size="icon" className="h-8 w-8 shrink-0" asChild>
                 <Link href="/">
                     <ArrowLeft className="h-4 w-4" />
                     <span className="sr-only">{t('geri')}</span>
                 </Link>
             </Button>
             {isLoaded && app ? (
-                <h2 className="text-3xl font-bold tracking-tight">{app.name}</h2>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{app.name}</h2>
             ) : (
                 <Skeleton className="h-9 w-48" />
             )}
         </div>
          {isLoaded && app && (
-            <Button variant="destructive" size="sm" onClick={() => setIsAlertOpen(true)}>
+            <Button variant="destructive" size="sm" onClick={() => setIsAlertOpen(true)} className="w-full sm:w-auto">
                 <Trash2 className="mr-2 h-4 w-4" />
                 {t('uygulamayiSil')}
             </Button>
@@ -76,8 +76,8 @@ export function PasswordDetailView({ appId }: { appId: string }) {
       </div>
 
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <div>
+        <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex-1">
             <CardTitle>{t('sifreGecmisi')}</CardTitle>
             <CardDescription className="pt-2">
               {t('sifreGecmisiAciklama')}
@@ -97,7 +97,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
             <div className="flex flex-col items-center justify-center text-center py-12 border-2 border-dashed rounded-lg">
                 <KeyRound className="h-12 w-12 text-muted-foreground mb-4" />
                 <h3 className="text-xl font-semibold">{t('henuzSifreKaydedilmedi')}</h3>
-                <p className="text-muted-foreground mt-2">
+                <p className="text-muted-foreground mt-2 max-w-xs">
                     {t('ilkSifreyiEkleyin')}
                 </p>
                 <div className="mt-4">
