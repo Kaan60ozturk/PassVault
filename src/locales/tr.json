@@ -106,5 +106,7 @@
   "Sağlık": "Sağlık",
   "Diğer": "Diğer",
   "dil": "Dil",
-  "uygulamaAra": "Uygulama ara..."
+  "uygulamaAra": "Uygulama ara...",
+  "uygulamaBulunamadi": "Uygulama Bulunamadı",
+  "aramaKriterleriniDegistir": "'{searchTerm}' ile eşleşen bir uygulama bulunamadı. Arama kriterlerinizi değiştirmeyi deneyin."
 }

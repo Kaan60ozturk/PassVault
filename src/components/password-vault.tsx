@@ -18,7 +18,7 @@ import { Badge } from "./ui/badge";
 import { useLanguage } from "@/hooks/use-language";
 
 export function PasswordVault() {
-  const { isLoaded, filteredApps, addApp } = useAppStore();
+  const { isLoaded, filteredApps, addApp, searchTerm } = useAppStore();
   const { t } = useLanguage();
 
   const Icon = ({ name, ...props }: { name: string } & icons.LucideProps) => {
@@ -28,6 +28,8 @@ export function PasswordVault() {
     }
     return <LucideIcon {...props} />;
   };
+  
+  const hasApps = useAppStore(state => state.apps.length > 0);
 
   return (
     <div className="container mx-auto">
@@ -44,7 +46,7 @@ export function PasswordVault() {
         </div>
       )}
 
-      {isLoaded && filteredApps.length === 0 && (
+      {isLoaded && !hasApps && (
         <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm mt-10">
           <div className="flex flex-col items-center gap-2 text-center py-20">
             <FolderKey className="h-16 w-16 text-muted-foreground" />
@@ -61,6 +63,20 @@ export function PasswordVault() {
         </div>
       )}
       
+      {isLoaded && hasApps && filteredApps.length === 0 && (
+         <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm mt-10">
+            <div className="flex flex-col items-center gap-2 text-center py-20">
+              <SearchX className="h-16 w-16 text-muted-foreground" />
+              <h3 className="text-2xl font-bold tracking-tight">
+                {t('uygulamaBulunamadi')}
+              </h3>
+              <p className="text-sm text-muted-foreground max-w-sm">
+                {t('aramaKriterleriniDegistir', { searchTerm })}
+              </p>
+            </div>
+          </div>
+      )}
+
       {isLoaded && filteredApps.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredApps.map((app) => (

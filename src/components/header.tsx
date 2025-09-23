@@ -6,7 +6,7 @@ import { SettingsSheet } from "./settings-sheet";
 import { useLanguage } from "@/hooks/use-language";
 import { Input } from "./ui/input";
 import { useAppStore } from "@/hooks/use-app-store";
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 export function Header() {
   const { t } = useLanguage();
