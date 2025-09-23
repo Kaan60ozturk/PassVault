@@ -102,7 +102,7 @@ export function AddPasswordDialog({ onAddPassword }: AddPasswordDialogProps) {
                 {errors.startDate && <p className="text-sm text-destructive">{errors.startDate.message}</p>}
               </div>
 
-               <Button type="button" variant="secondary" onClick={() => setIsGeneratorOpen(true)}>
+               <Button type="button" variant="outline" className="w-full" onClick={() => setIsGeneratorOpen(true)}>
                   <Sparkles className="mr-2 h-4 w-4" />
                   Güvenli Şifre Oluştur
                </Button>
