@@ -78,7 +78,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
       <Card>
         <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex-1">
-            <CardTitle>{t('sifreGecmisi')}</CardTitle>
+            <CardTitle className="text-xl sm:text-2xl">{t('sifreGecmisi')}</CardTitle>
             <CardDescription className="pt-2">
               {t('sifreGecmisiAciklama')}
             </CardDescription>
@@ -94,10 +94,10 @@ export function PasswordDetailView({ appId }: { appId: string }) {
           )}
 
           {isLoaded && app && sortedPasswords.length === 0 && (
-            <div className="flex flex-col items-center justify-center text-center py-12 border-2 border-dashed rounded-lg">
-                <KeyRound className="h-12 w-12 text-muted-foreground mb-4" />
-                <h3 className="text-xl font-semibold">{t('henuzSifreKaydedilmedi')}</h3>
-                <p className="text-muted-foreground mt-2 max-w-xs">
+            <div className="flex flex-col items-center justify-center text-center py-8 sm:py-12 border-2 border-dashed rounded-lg">
+                <KeyRound className="h-10 w-10 sm:h-12 sm:w-12 text-muted-foreground mb-4" />
+                <h3 className="text-lg sm:text-xl font-semibold">{t('henuzSifreKaydedilmedi')}</h3>
+                <p className="text-sm sm:text-base text-muted-foreground mt-2 max-w-xs">
                     {t('ilkSifreyiEkleyin')}
                 </p>
                 <div className="mt-4">
