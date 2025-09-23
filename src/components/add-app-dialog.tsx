@@ -14,10 +14,31 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PlusCircle } from "lucide-react";
+import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
 
 interface AddAppDialogProps {
   onAddApp: (name: string, category: string) => void;
 }
+
+const categories = [
+  "Sosyal Medya",
+  "Bankacılık",
+  "Video İzleme",
+  "E-posta",
+  "İş",
+  "Eğlence",
+  "Alışveriş",
+  "Oyun",
+  "Eğitim",
+  "Sağlık",
+  "Diğer"
+];
 
 export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
   const [open, setOpen] = useState(false);
@@ -63,12 +84,16 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
             </div>
             <div className="space-y-2">
               <Label htmlFor="category">Uygulama Kategorisi</Label>
-              <Input
-                id="category"
-                value={appCategory}
-                onChange={(e) => setAppCategory(e.target.value)}
-                placeholder="Örn: Sosyal Medya"
-              />
+              <Select onValueChange={setAppCategory} value={appCategory}>
+                <SelectTrigger id="category">
+                  <SelectValue placeholder="Bir kategori seçin" />
+                </SelectTrigger>
+                <SelectContent>
+                  {categories.map((category) => (
+                    <SelectItem key={category} value={category}>{category}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </div>
           <DialogFooter>
