@@ -57,7 +57,7 @@ export function AddAppDialog({ onAddApp }: AddAppDialogProps) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen} modal={false}>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="lg" className="h-10 gap-1">
           <PlusCircle className="h-5 w-5" />
