@@ -13,16 +13,17 @@ import {
   CardFooter
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AppWindow, FolderKey, Search } from "lucide-react";
+import { AppWindow, FolderKey } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { useLanguage } from "@/hooks/use-language";
-import { useState } from "react";
-import { Input } from "./ui/input";
 
-export function PasswordVault() {
+interface PasswordVaultProps {
+  searchQuery: string;
+}
+
+export function PasswordVault({ searchQuery }: PasswordVaultProps) {
   const { isLoaded, apps, addApp } = useAppStore();
   const { t } = useLanguage();
-  const [searchQuery, setSearchQuery] = useState("");
 
   const Icon = ({ name, ...props }: { name: string } & icons.LucideProps) => {
     const LucideIcon = icons[name as keyof typeof icons] as icons.LucideIcon;
@@ -41,23 +42,9 @@ export function PasswordVault() {
 
   return (
     <div className="container mx-auto">
-      <div className="flex flex-col sm:flex-row items-center justify-between mb-6 gap-4">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight w-full sm:w-auto text-center sm:text-left">{t('uygulamalarim')}</h2>
-        <div className="flex w-full sm:w-auto items-center gap-2">
-            {hasApps && (
-              <div className="relative w-full sm:w-64">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Uygulama ara..."
-                  className="pl-8"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
-            )}
-            {hasApps && <AddAppDialog onAddApp={addApp} />}
-        </div>
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{t('uygulamalarim')}</h2>
+        {hasApps && <AddAppDialog onAddApp={addApp} />}
       </div>
 
       {!isLoaded && (
