@@ -80,16 +80,9 @@ export function useAppStore() {
     setApps(prevApps => {
       return prevApps.map(app => {
         if (app.id === appId) {
-          const sortedPasswords = [...app.passwords].sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
-          const currentPassword = sortedPasswords.find(p => p.endDate === null);
-          
-          const updatedPasswords = [...app.passwords];
-          if (currentPassword) {
-            const currentPasswordIndex = updatedPasswords.findIndex(p => p.id === currentPassword.id);
-            if(currentPasswordIndex !== -1) {
-              updatedPasswords[currentPasswordIndex] = { ...updatedPasswords[currentPasswordIndex], endDate: startDate.toISOString() };
-            }
-          }
+          const updatedPasswords = app.passwords.map(p => 
+            p.endDate === null ? { ...p, endDate: startDate.toISOString() } : p
+          );
 
           let expiryDate: Date | null = null;
           if (changeFrequency && changeFrequency !== 'none') {
@@ -110,7 +103,7 @@ export function useAppStore() {
             expiryDate: expiryDate ? expiryDate.toISOString() : null,
           };
           
-          return { ...app, passwords: [...updatedPasswords, newPassword] };
+          return { ...app, passwords: [newPassword, ...updatedPasswords] };
         }
         return app;
       });

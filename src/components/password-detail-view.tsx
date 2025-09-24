@@ -23,7 +23,6 @@ export function PasswordDetailView({ appId }: { appId: string }) {
 
   useEffect(() => {
     if (isLoaded && !app) {
-      // If app is deleted (e.g. from another tab), or never existed, show notFound.
       const timer = setTimeout(() => notFound(), 200);
       return () => clearTimeout(timer);
     }
@@ -100,8 +99,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
 
           {isLoaded && app && app.passwords.length > 0 && (
             <div className="space-y-4">
-              {[...(app.passwords || [])]
-                .sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime())
+              {app.passwords
                 .map((password) => (
                   <PasswordListItem key={password.id} password={password} />
               ))}
