@@ -43,9 +43,6 @@ export function PasswordDetailView({ appId }: { appId: string }) {
     }
   }
 
-  const sortedPasswords = app?.passwords ? [...app.passwords].sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime()) : [];
-
-
   return (
     <div className="container mx-auto">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
@@ -88,7 +85,7 @@ export function PasswordDetailView({ appId }: { appId: string }) {
             </div>
           )}
 
-          {isLoaded && app && sortedPasswords.length === 0 && (
+          {isLoaded && app && app.passwords.length === 0 && (
             <div className="flex flex-col items-center justify-center text-center py-8 sm:py-12 border-2 border-dashed rounded-lg">
                 <KeyRound className="h-10 w-10 sm:h-12 sm:w-12 text-muted-foreground mb-4" />
                 <h3 className="text-lg sm:text-xl font-semibold">{t('henuzSifreKaydedilmedi')}</h3>
@@ -101,10 +98,12 @@ export function PasswordDetailView({ appId }: { appId: string }) {
             </div>
           )}
 
-          {isLoaded && app && sortedPasswords.length > 0 && (
+          {isLoaded && app && app.passwords.length > 0 && (
             <div className="space-y-4">
-              {sortedPasswords.map((password) => (
-                <PasswordListItem key={password.id} password={password} />
+              {[...(app.passwords || [])]
+                .sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime())
+                .map((password) => (
+                  <PasswordListItem key={password.id} password={password} />
               ))}
             </div>
           )}
